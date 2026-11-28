@@ -13,7 +13,7 @@
     "disasm": "node tools/disasm_thumb.js",
     "prepare:ghidra": "node tools/prepare_ghidra.js",
     "build:11patterns": "node tools/build_11_patterns.js",
-    "build:whiteled-test": "node tools/build_whiteled_test.js"
+    "build:whiteled": "node tools/build_whiteled.js"
   },
   "devDependencies": {
     "capstone-wasm": "^1.0.3"

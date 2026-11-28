@@ -151,12 +151,12 @@ async function main() {
     assert.strictEqual(sha, '28B9FD605F88E2519FF213E43158F43C4772A67BDF3C7918E52E24803C66BC83');
   });
 
-  // 4. Stereo VU + Pattern Tremolo 11 Figuras + White LED Test
-  console.log('\n--- [4/5] Stereo VU + Pattern Tremolo 11 Figuras + White LED Test ---');
+  // 4. Stereo VU + Pattern Tremolo 11 Figuras + White LED Oficial
+  console.log('\n--- [4/5] Stereo VU + Pattern Tremolo 11 Figuras + White LED ---');
   const tremBase = fs.readFileSync(path.join(MOD_DIR, 'QME-100_PATTERN_TREM_V1.3.0.bin'));
-  const whiteTest = fs.readFileSync(path.join(MOD_DIR, 'QME-100_WHITELED_TEST_V1.3.0.bin'));
+  const whiteFw = fs.readFileSync(path.join(MOD_DIR, 'QME-100_WHITELED_V1.3.0.bin'));
 
-  for (const activeName of ['QME-100_PATTERN_TREM_V1.3.0.bin', 'QME-100_FW_STEREO_VU_BETA.bin', 'QME-100_WHITELED_TEST_V1.3.0.bin']) {
+  for (const activeName of ['QME-100_PATTERN_TREM_V1.3.0.bin', 'QME-100_FW_STEREO_VU_BETA.bin', 'QME-100_WHITELED_V1.3.0.bin']) {
     const fw = fs.readFileSync(path.join(MOD_DIR, activeName));
 
     test(`${activeName}: Patches Stereo VU DSP (0x301d8 / 0x301ee)`, () => {
@@ -219,12 +219,12 @@ async function main() {
     });
   }
 
-  test('White LED Test (QME-100_WHITELED_TEST_V1.3.0.bin): apenas 1 byte difere da base 11-padrões (0x31ADC9: 0x03 -> 0x07)', () => {
+  test('White LED (QME-100_WHITELED_V1.3.0.bin): apenas 1 byte difere da base 11-padrões (0x31ADC9: 0x03 -> 0x07)', () => {
     assert.strictEqual(tremBase[TAP_COLOR_OFFSET], 0x03, 'Base Pattern Trem não está com LED Amarelo (0x03)');
-    assert.strictEqual(whiteTest[TAP_COLOR_OFFSET], 0x07, 'White LED Test não está com Branco Puro (0x07)');
+    assert.strictEqual(whiteFw[TAP_COLOR_OFFSET], 0x07, 'White LED não está com Branco Puro (0x07)');
     const diffs = [];
     for (let i = 0; i < EXPECTED_SIZE; i++) {
-      if (tremBase[i] !== whiteTest[i]) diffs.push(i);
+      if (tremBase[i] !== whiteFw[i]) diffs.push(i);
     }
     assert.deepStrictEqual(diffs, [TAP_COLOR_OFFSET], `Diffs extras encontrados: ${diffs.map(x => '0x' + x.toString(16))}`);
   });
@@ -259,7 +259,7 @@ async function main() {
         'QME-100_PATTERN_TREM_V1.3.0.bin',
         'QME-100_FW_STEREO_VU_BETA.bin',
         'BACKUP_QME-100_PATTERN_TREM_2248_V1.3.0.bin',
-        'QME-100_WHITELED_TEST_V1.3.0.bin'
+        'QME-100_WHITELED_V1.3.0.bin'
       ]) {
         const dl = path.join(downloadsDir, f);
         const rp = path.join(MOD_DIR, f);
