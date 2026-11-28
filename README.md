@@ -12,19 +12,20 @@
 
 ## 📦 Downloads Diretos de Firmware (.bin Pronto para Gravar)
 
-Acesse e baixe os arquivos binários finais prontos para carregar no software da Sonicake:
+> [!TIP]
+> **Mais recente (`28/11/2026 16:01`):** **[`QME-100_WHITELED_V1.3.0.bin`](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_WHITELED_V1.3.0.bin)** — já reúne **PT-BR + Pattern Tremolo 11 Figuras + Stereo VU DSP + Tap Tempo LED Branco Puro** (validado em hardware).
 
-👉 **[Ver Central Completa de Downloads (RELEASES.md)](RELEASES.md)**
+👉 **[Ver Central Completa de Downloads, Datas & SHA-256 (RELEASES.md)](RELEASES.md)**
 
-| Versão | Modificações Incluídas | Status | Download Direto (.bin) |
-|---|---|---|---|
-| **v1.3.0-WHITELED-v1.4** | **COMPLETA:** PT-BR + **Pattern Tremolo 11 Figuras (`Rate`)** + **Stereo VU DSP** + **Tap Tempo LED Branco Puro** | ✅ Validado em Hardware | [📥 **Baixar QME-100_WHITELED_V1.3.0.bin**](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_WHITELED_V1.3.0.bin) |
-| **v1.3.0-TREM-v1.3** | PT-BR + **Pattern Tremolo 11 Figuras no `Rate`** (`2-2-4-8`, Pêndulo `2-4-8-4`, `6/8` e Atmosfera) + Square Pan + Stereo VU DSP | ✅ Validado em Hardware | [📥 **Baixar QME-100_PATTERN_TREM_V1.3.0.bin**](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_PATTERN_TREM_V1.3.0.bin) |
-| **v1.3.0-PTBR-v1.1** | Tradução nativa completa de 105 termos + Seletor **Português** | ✅ Validado em Hardware | [📥 **Baixar QME-100_PTBR_V1.3.0.bin**](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_PTBR_V1.3.0.bin) |
-| **v1.3.0-STEREO-VU-BETA** | Mesma base cumulativa (`Stereo VU DSP` + `Pattern Tremolo 11 Figuras` + PT-BR) | ✅ Aprovado Guardrail | [📥 **Baixar QME-100_FW_STEREO_VU_BETA.bin**](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_FW_STEREO_VU_BETA.bin) |
-| **v1.3.0-STEREO-v1.5**| Recursos anteriores + **Stereolizer (Haas Effect)** | ⏳ Em planejamento | *Em breve* |
-| **v1.3.0-DUALMOD-v1.6**| Recursos anteriores + **Duas Modulações Simultâneas** | ⏳ Em planejamento | *Em breve* |
-| **v1.3.0-AMPERO-v2.0** | Todos os anteriores + **Algoritmos Ampero Stomp 2** + **EXP 2 Dual FS** | ⏳ Em planejamento | *Em breve* |
+| Data / Hora (BRT) | Versão | Modificações Incluídas | Status | Download Direto (.bin) |
+|---|---|---|---|---|
+| **28/11/2026 16:01** | **v1.3.0-WHITELED-v1.4** *(Mais recente)* | **COMPLETA:** PT-BR + **Pattern Tremolo 11 Figuras (`Rate`)** + **Stereo VU DSP** + **Tap Tempo LED Branco Puro** | ✅ Validado em Hardware | [📥 **Baixar QME-100_WHITELED_V1.3.0.bin**](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_WHITELED_V1.3.0.bin) |
+| **27/11/2026 18:07** | **v1.3.0-TREM-v1.3** | PT-BR + **Pattern Tremolo 11 Figuras no `Rate`** (`2-2-4-8`, Pêndulo `2-4-8-4`, `6/8` e Atmosfera) + Square Pan + Stereo VU DSP *(LED Tap Amarelo original)* | ✅ Validado em Hardware | [📥 **Baixar QME-100_PATTERN_TREM_V1.3.0.bin**](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_PATTERN_TREM_V1.3.0.bin) |
+| **27/11/2026 18:07** | **v1.3.0-STEREO-VU-BETA** | Mesma base cumulativa (`Stereo VU DSP` + `Pattern Tremolo 11 Figuras` + PT-BR) | ✅ Aprovado Guardrail | [📥 **Baixar QME-100_FW_STEREO_VU_BETA.bin**](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_FW_STEREO_VU_BETA.bin) |
+| **27/11/2026 02:14** | **v1.3.0-PTBR-v1.1** | Tradução nativa completa de 105 termos + Seletor **Português** *(Base pura)* | ✅ Validado em Hardware | [📥 **Baixar QME-100_PTBR_V1.3.0.bin**](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_PTBR_V1.3.0.bin) |
+| *Em planejamento* | **v1.3.0-STEREO-v1.5**| Recursos anteriores + **Stereolizer (Haas Effect)** | ⏳ Em planejamento | *Em breve* |
+| *Em planejamento* | **v1.3.0-DUALMOD-v1.6**| Recursos anteriores + **Duas Modulações Simultâneas** | ⏳ Em planejamento | *Em breve* |
+| *Em planejamento* | **v1.3.0-AMPERO-v2.0** | Todos os anteriores + **Algoritmos Ampero Stomp 2** + **EXP 2 Dual FS** | ⏳ Em planejamento | *Em breve* |
 
 ---
 
@@ -72,7 +73,7 @@ matribox 2 custom/
 │   └── modified/          # Firmwares compilados e aprovados pelos guardrails
 ├── ui_simulator/          # Simulador visual HTML com 192 bitmaps extraídos da UI
 ├── docs/                  # ARCHITECTURE.md, SAFETY_GUIDE.md, GHIDRA_SETUP.md, TOOLS.md
-├── RELEASES.md            # Histórico de versões, SHA-256 e links de download
+├── RELEASES.md            # Histórico de versões, datas, SHA-256 e links de download
 ├── package.json           # Scripts de automação npm (npm test, etc.)
 └── README.md              # Documentação principal
 ```
