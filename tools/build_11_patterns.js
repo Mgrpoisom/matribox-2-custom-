@@ -244,10 +244,8 @@ blBuf.copy(fw, WRAP_CALLSITE);                     // bl #0x5017da
 fw.writeFloatLE(2 * Math.PI, 0x501984);            // s30 = 2*pi (1 ciclo exato por wrap)
 fw.writeFloatLE(2.5, 0x501988);                    // Square Pan waveshape
 
-// Stereo VU DSP Core
-fw[0x301d8] = 0x00;
-fw[0x301d9] = 0xbf;
-Buffer.from('406800bf00bf00bf', 'hex').copy(fw, 0x301ee);
+// Stereo VU DSP Core legacy NOPs removidos: preserva Afinador (Tuner) 100% calibrado de fábrica
+// (Stereo VU real é implementado diretamente no TopBar Drawer)
 
 if (fw.length !== EXPECTED_SIZE) {
   console.error(`[-] Erro: Tamanho final inválido (${fw.length})`);

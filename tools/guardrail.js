@@ -55,24 +55,24 @@ if (p0_magic !== 'V130') {
   console.log(`[+] Partição 0 (Core DSP LPC4350) validada: ${p0_magic} (100% OK)`);
 }
 
-// 5. Verificação dos Patches Críticos do DSP
+// 5. Verificação da Integridade do Afinador (Tuner) de Fábrica
 const p1_off1 = 0x80 + 0x30158;
 const p1_off2 = 0x80 + 0x3016e;
 
 const bytes1 = fw.slice(p1_off1, p1_off1 + 2).toString('hex');
-if (bytes1 !== '00bf') {
-  console.error(`[-] FALHA DE GUARDRAIL: Patch OUT L (0x30158) ausente ou incorreto! Bytes: ${bytes1}`);
+if (bytes1 !== '0844') {
+  console.error(`[-] FALHA DE GUARDRAIL: Afinador 0x301d8 corrompido! Bytes: ${bytes1} (esperado 0844)`);
   errors++;
 } else {
-  console.log(`[+] Patch OUT L (Isolamento Estéreo): NOP validado (0x${p1_off1.toString(16)})`);
+  console.log(`[+] Afinador (Tuner 0x${p1_off1.toString(16)}): 100% calibrado de fábrica (0844)`);
 }
 
 const bytes2 = fw.slice(p1_off2, p1_off2 + 8).toString('hex');
-if (bytes2 !== '406800bf00bf00bf') {
-  console.error(`[-] FALHA DE GUARDRAIL: Patch OUT R (0x3016e) ausente ou incorreto! Bytes: ${bytes2}`);
+if (bytes2 !== '0069b84949690844') {
+  console.error(`[-] FALHA DE GUARDRAIL: Afinador 0x301ee corrompido! Bytes: ${bytes2} (esperado 0069b84949690844)`);
   errors++;
 } else {
-  console.log(`[+] Patch OUT R (Roteamento Pair 2): ldr r0, [r0, #4] validado (0x${p1_off2.toString(16)})`);
+  console.log(`[+] Afinador (Tuner Pair 2 0x${p1_off2.toString(16)}): 100% calibrado de fábrica`);
 }
 
 console.log('----------------------------------------------------');

@@ -159,9 +159,9 @@ async function main() {
   for (const activeName of ['QME-100_PATTERN_TREM_V1.3.0.bin', 'QME-100_FW_STEREO_VU_BETA.bin', 'QME-100_WHITELED_V1.3.0.bin']) {
     const fw = fs.readFileSync(path.join(MOD_DIR, activeName));
 
-    test(`${activeName}: Patches Stereo VU DSP (0x301d8 / 0x301ee)`, () => {
-      assert.strictEqual(fw.slice(0x301d8, 0x301da).toString('hex'), '00bf');
-      assert.strictEqual(fw.slice(0x301ee, 0x301f6).toString('hex'), '406800bf00bf00bf');
+    test(`${activeName}: Afinador 100% calibrado de fábrica (0x301d8 / 0x301ee)`, () => {
+      assert.strictEqual(fw.slice(0x301d8, 0x301da).toString('hex'), '0844');
+      assert.strictEqual(fw.slice(0x301ee, 0x301f6).toString('hex'), '0069b84949690844');
     });
 
     test(`${activeName}: Descritores originais intactos (3 params, Depth/Rate/Sync) + Sync=On + Square Pan`, () => {
@@ -219,14 +219,16 @@ async function main() {
     });
   }
 
-  test('White LED (QME-100_WHITELED_V1.3.0.bin): apenas 1 byte difere da base 11-padrões (0x31ADC9: 0x03 -> 0x07)', () => {
-    assert.strictEqual(tremBase[TAP_COLOR_OFFSET], 0x03, 'Base Pattern Trem não está com LED Amarelo (0x03)');
+  test('White LED (QME-100_WHITELED_V1.3.0.bin): Tap Tempo Branco Puro (0x31ADC9: 0x07)', () => {
     assert.strictEqual(whiteFw[TAP_COLOR_OFFSET], 0x07, 'White LED não está com Branco Puro (0x07)');
-    const diffs = [];
-    for (let i = 0; i < EXPECTED_SIZE; i++) {
-      if (tremBase[i] !== whiteFw[i]) diffs.push(i);
+  });
+
+  test('Stereo VU Opção 2 (QME-100_WHITELED_V1.3.0.bin & BETA): Hook no Drawer + Cave 1 + 30 segmentos', () => {
+    for (const fw of [whiteFw, fs.readFileSync(path.join(MOD_DIR, 'QME-100_FW_STEREO_VU_BETA.bin'))]) {
+      assert.strictEqual(fw.subarray(0xb1ea, 0xb1f4).toString('hex'), '014b984700bfb1a00180', 'Hook 0xb1ea inválido!');
+      assert.strictEqual(fw.subarray(0x4d551, 0x4d55b).toString('hex'), '10b52846ea1cc82d0ad2', 'Cave 1 code inválido!');
+      assert.strictEqual(fw[0xb1fe], 0x1e, 'Loop 0xb1fe não está configurado para 30 segmentos!');
     }
-    assert.deepStrictEqual(diffs, [TAP_COLOR_OFFSET], `Diffs extras encontrados: ${diffs.map(x => '0x' + x.toString(16))}`);
   });
 
   if (cs) cs.close();

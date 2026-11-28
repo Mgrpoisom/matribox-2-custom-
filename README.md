@@ -13,13 +13,14 @@
 ## 📦 Downloads Diretos de Firmware (.bin Pronto para Gravar)
 
 > [!TIP]
-> **Mais recente (`28/11/2026 16:01`):** **[`QME-100_WHITELED_V1.3.0.bin`](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_WHITELED_V1.3.0.bin)** — já reúne **PT-BR + Pattern Tremolo 11 Figuras + Stereo VU DSP + Tap Tempo LED Branco Puro** (validado em hardware).
+> **Mais recente (`28/11/2026 17:15`):** **[`QME-100_FW_STEREO_VU_BETA.bin`](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_FW_STEREO_VU_BETA.bin)** e **[`QME-100_WHITELED_V1.3.0.bin`](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_WHITELED_V1.3.0.bin)** — reúnem **Stereo VU Duplo L/R (Opção 2) + Tap Tempo LED Branco Puro + 11 Figuras Pattern Tremolo + PT-BR + Afinador Calibrado de Fábrica**.
 
 👉 **[Ver Central Completa de Downloads, Datas & SHA-256 (RELEASES.md)](RELEASES.md)**
 
 | Data / Hora (BRT) | Versão | Modificações Incluídas | Status | Download Direto (.bin) |
 |---|---|---|---|---|
-| **28/11/2026 16:01** | **v1.3.0-WHITELED-v1.4** *(Mais recente)* | **COMPLETA:** PT-BR + **Pattern Tremolo 11 Figuras (`Rate`)** + **Stereo VU DSP** + **Tap Tempo LED Branco Puro** | ✅ Validado em Hardware | [📥 **Baixar QME-100_WHITELED_V1.3.0.bin**](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_WHITELED_V1.3.0.bin) |
+| **28/11/2026 17:15** | **v1.3.0-STEREO-VU-v2.0** *(Mais recente)* | **OPÇÃO 2 ESTÉREO:** **Stereo VU L/R Duplo (OUT L topo / OUT R base)** + **Tap Tempo LED Branco Puro** + **11 Figuras Pattern Tremolo** + PT-BR + **Afinador 100% Original** | ✅ Aprovado Guardrail & Suíte | [📥 **Baixar QME-100_FW_STEREO_VU_BETA.bin**](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_FW_STEREO_VU_BETA.bin) <br> [📥 **Baixar QME-100_WHITELED_V1.3.0.bin**](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_WHITELED_V1.3.0.bin) |
+| **28/11/2026 16:01** | **v1.3.0-WHITELED-v1.4** | PT-BR + Pattern Tremolo 11 Figuras + Tap Tempo LED Branco Puro | ✅ Validado em Hardware | [📥 Baixar QME-100_WHITELED_V1.3.0.bin](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_WHITELED_V1.3.0.bin) |
 | **27/11/2026 18:07** | **v1.3.0-TREM-v1.3** | PT-BR + **Pattern Tremolo 11 Figuras no `Rate`** (`2-2-4-8`, Pêndulo `2-4-8-4`, `6/8` e Atmosfera) + Square Pan + Stereo VU DSP *(LED Tap Amarelo original)* | ✅ Validado em Hardware | [📥 **Baixar QME-100_PATTERN_TREM_V1.3.0.bin**](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_PATTERN_TREM_V1.3.0.bin) |
 | **27/11/2026 18:07** | **v1.3.0-STEREO-VU-BETA** | Mesma base cumulativa (`Stereo VU DSP` + `Pattern Tremolo 11 Figuras` + PT-BR) | ✅ Aprovado Guardrail | [📥 **Baixar QME-100_FW_STEREO_VU_BETA.bin**](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_FW_STEREO_VU_BETA.bin) |
 | **27/11/2026 02:14** | **v1.3.0-PTBR-v1.1** | Tradução nativa completa de 105 termos + Seletor **Português** *(Base pura)* | ✅ Validado em Hardware | [📥 **Baixar QME-100_PTBR_V1.3.0.bin**](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_PTBR_V1.3.0.bin) |
