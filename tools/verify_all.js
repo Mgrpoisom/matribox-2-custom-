@@ -236,12 +236,12 @@ async function main() {
 
     // STEREO_VU_BETA deve conter a tabela de widgets ajustada e o loop in-place
     assert.strictEqual(stereovu.readUInt16LE(0xf35e1), 1, 'OUT y0 deve ser 1');
-    assert.strictEqual(stereovu.readUInt16LE(0xf35e3), 185, 'OUT xSize deve ser 185');
+    assert.strictEqual(stereovu.readUInt16LE(0xf35e3), 280, 'OUT xSize deve ser 280');
     assert.strictEqual(stereovu.readUInt16LE(0xf35e5), 10, 'OUT ySize deve ser 10');
     assert.strictEqual(stereovu.readUInt16LE(0xf35fb), 290, 'IN x0 deve ser 290');
-    assert.strictEqual(stereovu.readUInt16LE(0xf35fd), 1, 'IN y0 deve ser 1');
-    assert.strictEqual(stereovu.readUInt16LE(0xf35ff), 185, 'IN xSize deve ser 185');
-    assert.strictEqual(stereovu.readUInt16LE(0xf3601), 10, 'IN ySize deve ser 10');
+    assert.strictEqual(stereovu.readUInt16LE(0xf35fd), 3, 'IN y0 deve ser 3');
+    assert.strictEqual(stereovu.readUInt16LE(0xf35ff), 180, 'IN xSize deve ser 180');
+    assert.strictEqual(stereovu.readUInt16LE(0xf3601), 7, 'IN ySize deve ser 7');
 
     // Valida que o loop in-place termina com pop limpo idêntico ao stock
     assert.strictEqual(
