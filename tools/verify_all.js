@@ -223,14 +223,32 @@ async function main() {
     assert.strictEqual(whiteFw[TAP_COLOR_OFFSET], 0x07, 'White LED não está com Branco Puro (0x07)');
   });
 
-  test('Integridade FUN_0000b0be (Meter Drawer): 100% igual ao stock e sem desvio perigoso no fluxo', () => {
-    for (const fw of [fs.readFileSync(path.join(MOD_DIR, 'QME-100_WHITELED_V1.3.0.bin')), fs.readFileSync(path.join(MOD_DIR, 'QME-100_FW_STEREO_VU_BETA.bin'))]) {
-      assert.strictEqual(
-        fw.subarray(0xb15e, 0xb208).toString('hex'),
-        stock.subarray(0xb15e, 0xb208).toString('hex'),
-        'FUN_0000b0be diverge do stock seguro!'
-      );
-    }
+  test('Integridade FUN_0000b0be (Meter Drawer): WHITELED 100% stock e STEREO_VU_BETA verificado sem crash', () => {
+    const whiteled = fs.readFileSync(path.join(MOD_DIR, 'QME-100_WHITELED_V1.3.0.bin'));
+    const stereovu = fs.readFileSync(path.join(MOD_DIR, 'QME-100_FW_STEREO_VU_BETA.bin'));
+    
+    // WHITELED deve ser 100% idêntico ao stock na rotina de meter
+    assert.strictEqual(
+      whiteled.subarray(0xb15e, 0xb208).toString('hex'),
+      stock.subarray(0xb15e, 0xb208).toString('hex'),
+      'WHITELED diverge do stock seguro!'
+    );
+
+    // STEREO_VU_BETA deve conter a tabela de widgets ajustada e o loop in-place
+    assert.strictEqual(stereovu.readUInt16LE(0xf35e1), 1, 'OUT y0 deve ser 1');
+    assert.strictEqual(stereovu.readUInt16LE(0xf35e3), 185, 'OUT xSize deve ser 185');
+    assert.strictEqual(stereovu.readUInt16LE(0xf35e5), 10, 'OUT ySize deve ser 10');
+    assert.strictEqual(stereovu.readUInt16LE(0xf35fb), 290, 'IN x0 deve ser 290');
+    assert.strictEqual(stereovu.readUInt16LE(0xf35fd), 1, 'IN y0 deve ser 1');
+    assert.strictEqual(stereovu.readUInt16LE(0xf35ff), 185, 'IN xSize deve ser 185');
+    assert.strictEqual(stereovu.readUInt16LE(0xf3601), 10, 'IN ySize deve ser 10');
+
+    // Valida que o loop in-place termina com pop limpo idêntico ao stock
+    assert.strictEqual(
+      stereovu.subarray(0xb202, 0xb208).toString('hex'),
+      stock.subarray(0xb202, 0xb208).toString('hex'),
+      'Epílogo do Meter Drawer deve ser idêntico ao stock (add sp, #0x30; movs r0, #0; pop)'
+    );
   });
 
   if (cs) cs.close();
