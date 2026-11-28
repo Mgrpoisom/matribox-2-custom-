@@ -223,13 +223,11 @@ async function main() {
     assert.strictEqual(whiteFw[TAP_COLOR_OFFSET], 0x07, 'White LED não está com Branco Puro (0x07)');
   });
 
-  test('Stereo VU Opção 2 In-Place (QME-100_WHITELED_V1.3.0.bin & BETA): Altura 4px + 30 segmentos (Pilha SP 100% Intacta)', () => {
+  test('Stereo VU Opção 2 Stack-Safe (QME-100_WHITELED_V1.3.0.bin & BETA): Hook no Drawer + Cave 1 + 30 segmentos', () => {
     for (const fw of [fs.readFileSync(path.join(MOD_DIR, 'QME-100_WHITELED_V1.3.0.bin')), fs.readFileSync(path.join(MOD_DIR, 'QME-100_FW_STEREO_VU_BETA.bin'))]) {
-      assert.strictEqual(fw[0xb1ea], 0x3b, 'Altura do LED não está em 4px (0x3b)!');
-      assert.strictEqual(fw[0xb1fe], 0x1e, 'Loop 0xb1fe não está configurado para 30 segmentos (0x1e)!');
-      assert.strictEqual(fw[0xb1c4], 0x0e, 'Threshold verde não está em 14!');
-      assert.strictEqual(fw[0xb1d2], 0x18, 'Threshold amarelo não está em 24!');
-      assert.strictEqual(fw[0xb1dc], 0x1e, 'Threshold vermelho não está em 30!');
+      assert.strictEqual(fw.subarray(0xb1ea, 0xb1f4).toString('hex'), '014b984700bfb1a00180', 'Hook 0xb1ea inválido!');
+      assert.strictEqual(fw.subarray(0x4d551, 0x4d55b).toString('hex'), '10b582b0c82d0fd20120', 'Cave 1 code inválido!');
+      assert.strictEqual(fw[0xb1fe], 0x1e, 'Loop 0xb1fe não está configurado para 30 segmentos!');
     }
   });
 
