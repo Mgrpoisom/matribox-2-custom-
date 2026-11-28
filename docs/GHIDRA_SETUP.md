@@ -1,59 +1,58 @@
-# Guia de Configuração da Partição 0 no Ghidra (Sonicake Matribox II)
+# Guia de Configuração no Ghidra (Sonicake Matribox II — QME-100)
 
-Este guia documenta o procedimento exato para carregar, descompilar e mapear o binário principal da **Sonicake Matribox II (QME-100)** no **Ghidra**, com base na identificação de hardware confirmada (**Microcontrolador ARM Cortex-M / STM32**).
+Este guia documenta a importação **exata** do firmware da **Sonicake Matribox II (QME-100)** no **Ghidra**, corrigida a partir dos ponteiros e registradores reais confirmados no binário (**NXP i.MX RT / ARM Cortex-M7**, não STM32).
 
 ---
 
 ## 🛠️ Requisitos
-* **Ghidra** (versão 10.x ou 11.x - gratuito em [ghidra-sre.org](https://ghidra-sre.org/))
-* **Java JDK 17+**
+* **Ghidra 12.2+** e **Java JDK 25 (x64)** (`application.java.min=25`)
+  * Instalação portátil configurada em `F:\programas\ghidra\` (`run_ghidra.bat`).
 
 ---
 
-## 📂 Arquivo para Análise
-O arquivo extraído está localizado em:
-`firmware/extracted/partition_0_core_dsp.bin` (Tamanho: `3.264.516 bytes` / ~3,11 MB)
+## 📂 Arquivos Preparados para Análise (`tools/prepare_ghidra.js`)
+
+Execute `node tools/prepare_ghidra.js` para gerar os segmentos já fatiados em `firmware/extracted/`:
+1. **`ghidra_p0_itcm_0x00000000.bin`** (`209.921` bytes) — Segmento 1 de `P0` (offset `0x20..0x33421`)
+2. **`ghidra_p0_sdram_0x80000000.bin`** (`3.054.553` bytes) — Segmento 2 de `P0` (offset `0x33421..0x31CFFA`)
+3. **`partition_3_dsp_fx.bin`** (`1.793.400` bytes) — Partição 3 (Efeitos DSP, ex.: `Tremolo` em offset `0x501660` do `.bin` completo)
 
 ---
 
-## ⚙️ Parâmetros Exatos de Importação no Ghidra
+## ⚙️ Parâmetros Exatos no Ghidra (`ARM:LE:32:Cortex`)
 
-Ao criar um novo projeto no Ghidra e arrastar o arquivo `partition_0_core_dsp.bin`, configure exatamente estes parâmetros:
+Importe como **2 blocos de memória no mesmo programa** (via **File → Add To Program...** ou pelo projeto já criado):
 
-1. **Format:** `Raw Binary`
-2. **Language:**
-   * Processor: **ARM**
-   * Variant: **Cortex** (ou **v7E-M** / **v7**)
-   * Endianness: **Little Endian**
-   * Address Size: **32-bit**
-   * *(String de identificação: `ARM:LE:32:Cortex` ou `ARM:LE:32:v7`)*
-3. **Options (Botão "Options..." antes de importar):**
-   * **Block Name:** `.text`
-   * **Base Address:** `00000000` *(Hexadecimal)*
-   * **File Offset:** `32` *(ou `0x20` em hex - descarta o cabeçalho "V130" de 32 bytes para alinhar o Vetor de Interrupções no offset 0x0)*
-   * **Length:** `3264484`
-
----
-
-## 🗺️ Mapa de Memória e Vetores Confirmados
-
-O firmware utiliza periféricos padrão STM32:
-* **0x00000000**: Vetor de Reset (`0x00000471` -> código em `0x00000470`)
-* **0x0000003C**: Vetor SysTick (`0x0000C1AD` -> rotina em `0x0000C1AC`)
-* **0x20008000**: Top of Stack (RAM do Cortex-M)
-* **0x20258BA4**: Variável global do contador de milissegundos (`msTicks`)
-* **0x40010000**: Periférico **TIM1** (Temporizador PWM de alta resolução / Controle de LED)
-* **0x40000000**: Periférico **TIM2** (Temporizador de eventos)
-* **0x40005400**: Periférico **I2C1**
-* **0x40003800**: Periférico **SPI2**
+* **Language:** `ARM:LE:32:Cortex` (Little Endian, 32-bit, Thumb mode `TMode = 1`)
+* **Bloco 1 — `ITCM` (Base `0x00000000`):**
+  * Arquivo: `ghidra_p0_itcm_0x00000000.bin` (`0x00000000`, `R/W/X`)
+  * Contém Tabela de Vetores, `Reset_Handler` (`0x470`), `SystemInit` (`0x656`), `SysTick_Handler` (`0xC1AC`) e drivers de hardware.
+* **Bloco 2 — `SDRAM` (Base `0x80000000`):**
+  * Arquivo: `ghidra_p0_sdram_0x80000000.bin` (`0x80000000`, `R/W/X`)
+  * Contém o entrypoint da aplicação (`0x80000000`, chamado por `bx r0` no Reset), FreeRTOS, telas da UI, strings e bitmaps `0x80xxxxxx`.
+* **Blocos auxiliares (Uninitialized Memory):**
+  * `DTCM`: `0x20000000` (`0x80000` bytes, `R/W/X`)
+  * `OCRAM`: `0x20200000` (`0x100000` bytes, `R/W`, inclui `msTicks` em `0x20258BA4`)
+  * `IMXRT_PERIPH`: `0x40000000` (`0x400000` bytes, `R/W`, Volatile)
+  * `ARM_SCS`: `0xE0000000` (`0x100000` bytes, `R/W`, Volatile)
 
 ---
 
-## 🔍 Alvos Principais para Engenharia Reversa (Caminho A - LED Branco)
+## 🗺️ Mapa Real de Hardware & Símbolos Confirmados (NXP i.MX RT)
 
-1. **Rotina de PWM do LED do Footswitch 2:**
-   * Localizar as escritas nos registradores de comparação de canal do timer (`TIM1->CCR1`, `CCR2`, `CCR3` ou `TIM2`).
-   * No Tap Tempo, a cor atual é **Amarelo** (`Vermelho + Verde`). Para transformá-la em **Branco Puro**, precisamos ativar o canal **Azul** no mesmo ciclo de acendimento.
-   
-2. **Desacoplamento do LCD:**
-   * Rotinas de interface gráfica (telas, caixas modais e popups) ficam na faixa `0x40BA0` - `0x40D00`. **NÃO alterar bytes nessa região** para não introduzir caixas escuras na tela.
+* `0x00000000`: Top of Stack inicial (`0x20008000`)
+* `0x00000470`: `Reset_Handler` (configura VTOR, FPU/clocks via `0x656` e salta para `0x80000001`)
+* `0x0000C1AC`: `SysTick_Handler`
+* `0x000121EC`: `pwm_set_duty` (`FLEXPWM1` — chamado por `0x7A34` para brilho `0..100%` da tela LCD)
+* `0x20258BA4`: `g_msTicks` (contador global de milissegundos)
+* `0x400FC000`: `CCM` (Clock Control Module)
+* `0x401F8000`: `IOMUXC` (Pin Mux — 146 referências em ITCM)
+* `0x401B8000` / `0x401BC000` / `0x401C0000` / `0x400C0000`: `GPIO1`, `GPIO2`, `GPIO3`, `GPIO5`
+* `0x402A8000`: `FlexSPI` (Flash QSPI)
+* `0x402B8000`: `LCDIF` (Controlador do Display LCD 480x272/320)
+* `0x40384000` / `0x40388000` / `0x4038C000`: `SAI1`, `SAI2`, `SAI3` (Barramento de áudio I2S/TDM)
+* `0x40394000` / `0x403A0000`: `LPSPI1`, `LPSPI4`
+* `0x403DC000`: `FLEXPWM1`
+
+> [!NOTE]
+> Documentação anterior citava registradores STM32 (`TIM1 0x40010000`) e importava a `P0` como bloco único em `0x00000000`. Esse mapeamento antigo fazia o bloco principal `0x80000000` ficar desalinhado em 1 byte e com todos os ponteiros quebrados.

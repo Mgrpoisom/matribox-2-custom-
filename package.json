@@ -11,7 +11,9 @@
     "tremolo": "node modules/pattern_tremolo/tremolo_inspector.js",
     "scenes": "node modules/midi_scenes/scenes_controller.js",
     "disasm": "node tools/disasm_thumb.js",
-    "build:11patterns": "node tools/build_11_patterns.js"
+    "prepare:ghidra": "node tools/prepare_ghidra.js",
+    "build:11patterns": "node tools/build_11_patterns.js",
+    "build:whiteled-test": "node tools/build_whiteled_test.js"
   },
   "devDependencies": {
     "capstone-wasm": "^1.0.3"

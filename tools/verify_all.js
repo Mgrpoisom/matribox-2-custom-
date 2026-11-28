@@ -2,7 +2,7 @@
  * SUÍTE ÚNICA DE TESTES E VALIDAÇÃO - MATRIBOX II (QME-100)
  * Substitui checagens avulsas testando estrutura HTFW, Guardrails Anti-Brick,
  * PT-BR, Stereo VU DSP, Pattern Tremolo (Capstone + Simulação das 11 figuras),
- * integridade do package.json e Simulador UI.
+ * White LED Mod (0x31ADC9), integridade do package.json e Simulador UI.
  * Autores: Mgrpoisom & CesarMalak
  */
 
@@ -15,7 +15,6 @@ const REPO = path.resolve(__dirname, '..');
 const STOCK_PATH = path.join(REPO, 'QME-100_FW_USB_V1.3.0.bin');
 const MOD_DIR = path.join(REPO, 'firmware', 'modified');
 
-// Localizar capstone-wasm (node_modules do repo ou cache local de engenharia reversa)
 let csMod = null;
 for (const candidate of [
   'capstone-wasm',
@@ -50,6 +49,8 @@ const EXPECTED_11_PATTERNS = [
   [4, 2, 4, 2]
 ];
 
+const TAP_COLOR_OFFSET = 0x31ADC9;
+
 let passed = 0;
 let failed = 0;
 
@@ -81,9 +82,10 @@ async function main() {
     assert.strictEqual(stock.toString('ascii', 0x80, 0x84), 'V130');
   });
 
-  test('Stock: bytes originais nos pontos de patch DSP e Tremolo intactos', () => {
+  test('Stock: bytes originais nos pontos de patch DSP, Tremolo e Tap LED intactos', () => {
     assert.strictEqual(stock.slice(0x301d8, 0x301da).toString('hex'), '0844');
     assert.strictEqual(stock.slice(0x301ee, 0x301f6).toString('hex'), '0069b84949690844');
+    assert.strictEqual(stock[TAP_COLOR_OFFSET], 0x03);
     assert.strictEqual(stock.readFloatLE(0x5016c8), 0.0);
     assert.strictEqual(stock.slice(0x501764, 0x501766).toString('hex'), '09d1');
     assert.strictEqual(stock.slice(0x501946, 0x50194a).toString('hex'), 'd8bf0026');
@@ -94,7 +96,7 @@ async function main() {
   // 2. Guardrail Anti-Brick & PT-BR em firmware/modified/*.bin
   console.log('\n--- [2/5] Guardrail Estrutural + PT-BR em firmware/modified/*.bin ---');
   const modBins = fs.readdirSync(MOD_DIR).filter(f => f.endsWith('.bin')).sort();
-  assert(modBins.length >= 4, 'Esperado pelo menos 4 binários em firmware/modified/');
+  assert(modBins.length >= 5, 'Esperado pelo menos 5 binários em firmware/modified/');
 
   let cs = null;
   if (csMod) {
@@ -149,9 +151,12 @@ async function main() {
     assert.strictEqual(sha, '28B9FD605F88E2519FF213E43158F43C4772A67BDF3C7918E52E24803C66BC83');
   });
 
-  // 4. Stereo VU + Pattern Tremolo 11 Figuras
-  console.log('\n--- [4/5] Stereo VU + Pattern Tremolo 11 Figuras (Disassembly Capstone + Simulação) ---');
-  for (const activeName of ['QME-100_PATTERN_TREM_V1.3.0.bin', 'QME-100_FW_STEREO_VU_BETA.bin']) {
+  // 4. Stereo VU + Pattern Tremolo 11 Figuras + White LED Test
+  console.log('\n--- [4/5] Stereo VU + Pattern Tremolo 11 Figuras + White LED Test ---');
+  const tremBase = fs.readFileSync(path.join(MOD_DIR, 'QME-100_PATTERN_TREM_V1.3.0.bin'));
+  const whiteTest = fs.readFileSync(path.join(MOD_DIR, 'QME-100_WHITELED_TEST_V1.3.0.bin'));
+
+  for (const activeName of ['QME-100_PATTERN_TREM_V1.3.0.bin', 'QME-100_FW_STEREO_VU_BETA.bin', 'QME-100_WHITELED_TEST_V1.3.0.bin']) {
     const fw = fs.readFileSync(path.join(MOD_DIR, activeName));
 
     test(`${activeName}: Patches Stereo VU DSP (0x301d8 / 0x301ee)`, () => {
@@ -214,6 +219,16 @@ async function main() {
     });
   }
 
+  test('White LED Test (QME-100_WHITELED_TEST_V1.3.0.bin): apenas 1 byte difere da base 11-padrões (0x31ADC9: 0x03 -> 0x07)', () => {
+    assert.strictEqual(tremBase[TAP_COLOR_OFFSET], 0x03, 'Base Pattern Trem não está com LED Amarelo (0x03)');
+    assert.strictEqual(whiteTest[TAP_COLOR_OFFSET], 0x07, 'White LED Test não está com Branco Puro (0x07)');
+    const diffs = [];
+    for (let i = 0; i < EXPECTED_SIZE; i++) {
+      if (tremBase[i] !== whiteTest[i]) diffs.push(i);
+    }
+    assert.deepStrictEqual(diffs, [TAP_COLOR_OFFSET], `Diffs extras encontrados: ${diffs.map(x => '0x' + x.toString(16))}`);
+  });
+
   if (cs) cs.close();
 
   // 5. Estrutura do Projeto, Simulador UI & Downloads
@@ -240,7 +255,12 @@ async function main() {
   const downloadsDir = 'F:\\Downloads';
   if (!process.argv.includes('--no-downloads') && fs.existsSync(downloadsDir)) {
     test('Downloads: binários copiados batem byte-a-byte com o repositório', () => {
-      for (const f of ['QME-100_PATTERN_TREM_V1.3.0.bin', 'QME-100_FW_STEREO_VU_BETA.bin', 'BACKUP_QME-100_PATTERN_TREM_2248_V1.3.0.bin']) {
+      for (const f of [
+        'QME-100_PATTERN_TREM_V1.3.0.bin',
+        'QME-100_FW_STEREO_VU_BETA.bin',
+        'BACKUP_QME-100_PATTERN_TREM_2248_V1.3.0.bin',
+        'QME-100_WHITELED_TEST_V1.3.0.bin'
+      ]) {
         const dl = path.join(downloadsDir, f);
         const rp = path.join(MOD_DIR, f);
         assert(fs.existsSync(dl), `Ausente em Downloads: ${f}`);
