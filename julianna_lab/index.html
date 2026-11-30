@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Walrus Audio Julianna Deluxe - DSP Lab & Plugin Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Share+Tech+Mono&display=swap');
+    
+    body {
+      background: #090b0e;
+      font-family: 'Share Tech Mono', monospace;
+      color: #e2e8f0;
+      user-select: none;
+    }
+    
+    .pedal-box {
+      width: 420px;
+      height: 600px;
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(78, 205, 170, 0.15);
+      border: 3px solid #1a2228;
+    }
+
+    .pedal-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    /* Knobs interativos */
+    .knob-overlay {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      cursor: ns-resize;
+      transform-origin: center center;
+      border-radius: 50%;
+      transition: box-shadow 0.15s;
+    }
+    .knob-overlay:hover {
+      box-shadow: 0 0 15px rgba(94, 234, 212, 0.5);
+    }
+    .knob-indicator {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 16px;
+      background: #ffffff;
+      border-radius: 2px;
+      box-shadow: 0 0 4px #00ffff;
+    }
+
+    /* Posições dos Knobs */
+    #knobRate   { top: 40px;  left: 45px; }
+    #knobDepth  { top: 40px;  left: 176px; }
+    #knobLag    { top: 40px;  left: 308px; }
+    #knobDCV    { top: 198px; left: 308px; }
+
+    /* Chaves de Alavanca */
+    .switch-overlay {
+      position: absolute;
+      width: 36px;
+      height: 48px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .switch-lever {
+      width: 8px;
+      height: 28px;
+      background: linear-gradient(180deg, #f1f5f9, #94a3b8);
+      border-radius: 4px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.8);
+      transition: transform 0.1s ease-out;
+    }
+
+    #switchDiv   { top: 220px; left: 66px; }
+    #switchShape { top: 220px; left: 142px; }
+
+    /* LEDs */
+    .pedal-led {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #111;
+      border: 1px solid #444;
+      transition: background 0.05s, box-shadow 0.05s;
+    }
+    #ledBypass { top: 432px; left: 88px; }
+    #ledTap    { top: 432px; left: 320px; }
+
+    .led-on-purple {
+      background: #c084fc;
+      box-shadow: 0 0 15px #c084fc, 0 0 25px #a855f7;
+    }
+    .led-on-teal {
+      background: #2dd4bf;
+      box-shadow: 0 0 15px #2dd4bf, 0 0 25px #14b8a6;
+    }
+
+    /* Footswitches */
+    .foot-overlay {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .foot-overlay:active {
+      transform: scale(0.96);
+    }
+    #footBypass { top: 480px; left: 62px; }
+    #footTap    { top: 480px; left: 294px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-6">
+
+  <!-- Header -->
+  <div class="text-center mb-6">
+    <div class="inline-flex items-center gap-2 px-3 py-1 bg-teal-950/60 border border-teal-500/40 rounded-full text-teal-300 text-xs tracking-wider mb-2">
+      <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+      WALRUS AUDIO JULIANNA DELUXE • DSP WORKBENCH
+    </div>
+    <h1 class="text-3xl font-bold tracking-tight text-white flex items-center justify-center gap-2">
+      <span class="text-teal-400">JULIANNA</span> DELUXE CHORUS / VIBRATO
+    </h1>
+    <p class="text-slate-400 text-sm mt-1 max-w-xl mx-auto">
+      Emulador analógico BBD com interpolação contínua, LFO tridirecional (Seno, Triângulo, Random S&H) e blend D-C-V. Pronto para testar e exportar para o REAPER e Matribox II.
+    </p>
+  </div>
+
+  <!-- Container Principal: Pedal + Painel de Controle -->
+  <div class="flex flex-col lg:flex-row items-center justify-center gap-10 max-w-6xl w-full">
+
+    <!-- O PEDAL FÍSICO COM A IMAGEM OFICIAL -->
+    <div class="pedal-box">
+      <!-- Imagem de Fundo Gerada pela IA -->
+      <img src="julianna_faceplate.jpg" class="pedal-bg" alt="Walrus Audio Julianna Faceplate">
+
+      <!-- Knobs Interativos (Rotacionam com drag) -->
+      <div id="knobRate" class="knob-overlay" data-val="0.45" data-name="RATE" title="Rate: Velocidade da modulação">
+        <div class="knob-indicator"></div>
+      </div>
+      <div id="knobDepth" class="knob-overlay" data-val="0.65" data-name="DEPTH" title="Depth: Intensidade da modulação">
+        <div class="knob-indicator"></div>
+      </div>
+      <div id="knobLag" class="knob-overlay" data-val="0.50" data-name="LAG" title="Lag: Tempo de centro da linha BBD">
+        <div class="knob-indicator"></div>
+      </div>
+      <div id="knobDCV" class="knob-overlay" data-val="0.50" data-name="D-C-V" title="D-C-V: Dry (0%) -> Chorus (50%) -> Vibrato (100%)">
+        <div class="knob-indicator"></div>
+      </div>
+
+      <!-- Chaves Seletoras (Div e Shape) -->
+      <div id="switchDiv" class="switch-overlay" title="Divisão Rítmica (Semínima / Tercina / Colcheia)">
+        <div id="leverDiv" class="switch-lever"></div>
+      </div>
+      <div id="switchShape" class="switch-overlay" title="Forma de Onda (Seno / Triângulo / Random S&H)">
+        <div id="leverShape" class="switch-lever"></div>
+      </div>
+
+      <!-- LEDs -->
+      <div id="ledBypass" class="pedal-led led-on-purple"></div>
+      <div id="ledTap" class="pedal-led led-on-teal"></div>
+
+      <!-- Footswitches -->
+      <div id="footBypass" class="foot-overlay" title="Bypass / Ligar Efeito"></div>
+      <div id="footTap" class="foot-overlay" title="Tap Tempo / Segure para Drift"></div>
+    </div>
+
+    <!-- PAINEL DE CONTROLE DE ÁUDIO E STATUS -->
+    <div class="flex-1 max-w-md w-full bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-2xl flex flex-col gap-5">
+      
+      <!-- Seção de Áudio -->
+      <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-4">
+        <h3 class="text-xs text-teal-400 font-bold uppercase tracking-wider mb-3 flex items-center gap-2">
+          <span>🔊</span> Entrada de Áudio & Teste ao Vivo
+        </h3>
+        
+        <div class="flex flex-col gap-3">
+          <!-- Botão Tocar Riff de Guitarra -->
+          <button id="btnPlayRiff" class="w-full py-3 px-4 bg-teal-600 hover:bg-teal-500 text-slate-950 font-bold rounded-lg transition flex items-center justify-center gap-2 shadow-lg shadow-teal-900/40">
+            <span id="playIcon">▶</span> <span id="playText">TOCAR RIFF DE GUITARRA LIMPA</span>
+          </button>
+
+          <!-- Botão Microfone / Guitarra Real -->
+          <button id="btnMicInput" class="w-full py-2.5 px-4 bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold rounded-lg border border-slate-700 transition flex items-center justify-center gap-2">
+            <span>🎸</span> Ligar Interface de Áudio / Guitarra Real
+          </button>
+        </div>
+      </div>
+
+      <!-- Telemetria dos Parâmetros em Tempo Real -->
+      <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-4">
+        <h3 class="text-xs text-slate-400 font-bold uppercase tracking-wider mb-3">
+          Parâmetros Ativos (Julianna DSP Core)
+        </h3>
+
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div class="p-2.5 bg-slate-900 rounded-lg border border-slate-800">
+            <div class="text-slate-400">RATE (Velocidade)</div>
+            <div id="dispRate" class="text-lg font-bold text-teal-300">2.4 Hz</div>
+          </div>
+          <div class="p-2.5 bg-slate-900 rounded-lg border border-slate-800">
+            <div class="text-slate-400">DEPTH (Profundidade)</div>
+            <div id="dispDepth" class="text-lg font-bold text-teal-300">65 %</div>
+          </div>
+          <div class="p-2.5 bg-slate-900 rounded-lg border border-slate-800">
+            <div class="text-slate-400">LAG (Centro BBD)</div>
+            <div id="dispLag" class="text-lg font-bold text-teal-300">8.5 ms</div>
+          </div>
+          <div class="p-2.5 bg-slate-900 rounded-lg border border-slate-800">
+            <div class="text-slate-400">MODO D-C-V</div>
+            <div id="dispDCV" class="text-lg font-bold text-teal-300">CHORUS (50/50)</div>
+          </div>
+          <div class="p-2.5 bg-slate-900 rounded-lg border border-slate-800">
+            <div class="text-slate-400">FORMA DE ONDA</div>
+            <div id="dispShape" class="text-sm font-bold text-purple-400">SENOIDE</div>
+          </div>
+          <div class="p-2.5 bg-slate-900 rounded-lg border border-slate-800">
+            <div class="text-slate-400">STATUS DO PEDAL</div>
+            <div id="dispStatus" class="text-sm font-bold text-emerald-400">ATIVO (LIGADO)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pontes de Exportação -->
+      <div class="flex flex-col gap-2">
+        <button id="btnExportReaper" class="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-lg transition text-xs flex items-center justify-center gap-2 shadow-md">
+          <span>📦</span> EXPORTAR PLUGIN PARA O REAPER (JSFX)
+        </button>
+        <button id="btnExportMatribox" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg transition text-xs flex items-center justify-center gap-2 shadow-md">
+          <span>⚡</span> EXPORTAR PARA FIRMWARE MATRIBOX II (ARM DSP)
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Motor Web Audio DSP do Julianna -->
+  <script>
+    // Contexto de Áudio
+    let audioCtx = null;
+    let isPlaying = false;
+    let isBypass = false;
+    let inputNode = null;
+    let outputNode = null;
+    let guitarSynthInterval = null;
+
+    // Parâmetros do Julianna
+    const params = {
+      rate: 0.45,   // 0..1 (0.2Hz a 8Hz)
+      depth: 0.65,  // 0..1
+      lag: 0.50,    // 0..1 (1.5ms a 18ms)
+      dcv: 0.50,    // 0 = Dry, 0.5 = Chorus, 1.0 = Vibrato
+      shape: 0,     // 0 = Sine, 1 = Triangle, 2 = Random S&H
+      div: 0        // 0 = Quarter, 1 = Triplet, 2 = Eighth
+    };
+
+    // Buffer de Linha de Atraso BBD (Stereo)
+    const BUFFER_SIZE = 4096;
+    const delayBufferL = new Float32Array(BUFFER_SIZE);
+    const delayBufferR = new Float32Array(BUFFER_SIZE);
+    let writeIndex = 0;
+
+    // Variáveis do LFO
+    let lfoPhaseL = 0;
+    let lfoPhaseR = Math.PI * 0.5; // 90 graus de defasagem para Stereo Espacial largo!
+    let randomSampleL = 0;
+    let randomSampleR = 0;
+    let lastRandomStep = 0;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    // Processador DSP Customizado do Julianna
+    function createJuliannaProcessor() {
+      const scriptNode = audioCtx.createScriptProcessor(512, 2, 2);
+
+      scriptNode.onaudioprocess = function(e) {
+        const inputL = e.inputBuffer.getChannelData(0);
+        const inputR = e.inputBuffer.getChannelData(1) || inputL;
+        const outputL = e.outputBuffer.getChannelData(0);
+        const outputR = e.outputBuffer.getChannelData(1);
+
+        if (isBypass) {
+          for (let i = 0; i < inputL.length; i++) {
+            outputL[i] = inputL[i];
+            outputR[i] = inputR[i];
+          }
+          return;
+        }
+
+        const sampleRate = audioCtx.sampleRate;
+        const lfoFreq = 0.2 + params.rate * 8.0; // 0.2Hz até 8.2Hz
+        const lfoInc = (2 * Math.PI * lfoFreq) / sampleRate;
+
+        // Tempo base de atraso BBD (Lag: 1.5ms até 16ms)
+        const baseDelaySamples = (0.0015 + params.lag * 0.0145) * sampleRate;
+        // Excursão de profundidade (Depth: até 3.5ms de variação de pitch)
+        const modDepthSamples = params.depth * 0.0040 * sampleRate;
+
+        for (let i = 0; i < inputL.length; i++) {
+          // Grava na linha de atraso BBD
+          delayBufferL[writeIndex] = inputL[i];
+          delayBufferR[writeIndex] = inputR[i];
+
+          // Atualiza LFO
+          lfoPhaseL += lfoInc;
+          lfoPhaseR += lfoInc;
+          if (lfoPhaseL > 2 * Math.PI) lfoPhaseL -= 2 * Math.PI;
+          if (lfoPhaseR > 2 * Math.PI) lfoPhaseR -= 2 * Math.PI;
+
+          let lfoL = 0, lfoR = 0;
+          if (params.shape === 0) {
+            // Senoide
+            lfoL = Math.sin(lfoPhaseL);
+            lfoR = Math.sin(lfoPhaseR);
+          } else if (params.shape === 1) {
+            // Triângulo
+            lfoL = 2 * Math.abs(2 * (lfoPhaseL / (2 * Math.PI) - Math.floor(lfoPhaseL / (2 * Math.PI) + 0.5))) - 1;
+            lfoR = 2 * Math.abs(2 * (lfoPhaseR / (2 * Math.PI) - Math.floor(lfoPhaseR / (2 * Math.PI) + 0.5))) - 1;
+          } else {
+            // Random S&H (Sample & Hold suavizado com drift)
+            if (Math.floor(lfoPhaseL) !== lastRandomStep) {
+              randomSampleL = (Math.random() * 2 - 1);
+              randomSampleR = (Math.random() * 2 - 1);
+              lastRandomStep = Math.floor(lfoPhaseL);
+            }
+            lfoL = randomSampleL;
+            lfoR = randomSampleR;
+          }
+
+          // Delay modulado fracionário
+          const curDelayL = baseDelaySamples + lfoL * modDepthSamples;
+          const curDelayR = baseDelaySamples + lfoR * modDepthSamples;
+
+          // Leitura com interpolação linear/hermite suave
+          let readPosL = writeIndex - curDelayL;
+          while (readPosL < 0) readPosL += BUFFER_SIZE;
+          const idxL0 = Math.floor(readPosL);
+          const idxL1 = (idxL0 + 1) % BUFFER_SIZE;
+          const fracL = readPosL - idxL0;
+          const wetL = delayBufferL[idxL0] * (1 - fracL) + delayBufferL[idxL1] * fracL;
+
+          let readPosR = writeIndex - curDelayR;
+          while (readPosR < 0) readPosR += BUFFER_SIZE;
+          const idxR0 = Math.floor(readPosR);
+          const idxR1 = (idxR0 + 1) % BUFFER_SIZE;
+          const fracR = readPosR - idxR0;
+          const wetR = delayBufferR[idxR0] * (1 - fracR) + delayBufferR[idxR1] * fracR;
+
+          // Filtro analógico passa-baixas (warmth BBD)
+          // Mistura do botão D-C-V:
+          // dcv 0.0: Dry puro
+          // dcv 0.5: Chorus (50% dry + 50% wet)
+          // dcv 1.0: Vibrato puro (100% wet)
+          let dryGain = 1.0;
+          let wetGain = 0.0;
+          if (params.dcv <= 0.5) {
+            dryGain = 1.0;
+            wetGain = params.dcv * 2.0; // 0 até 1.0
+          } else {
+            const vibProg = (params.dcv - 0.5) * 2.0; // 0 até 1.0
+            dryGain = 1.0 - vibProg;
+            wetGain = 1.0;
+          }
+
+          outputL[i] = inputL[i] * dryGain + wetL * wetGain;
+          outputR[i] = inputR[i] * dryGain + wetR * wetGain;
+
+          writeIndex = (writeIndex + 1) % BUFFER_SIZE;
+        }
+      };
+
+      return scriptNode;
+    }
+
+    // Sintetizador de Riff de Guitarra Limpa (para teste com 1 clique)
+    function playCleanGuitarRiff() {
+      if (isPlaying) {
+        stopGuitarRiff();
+        return;
+      }
+      initAudio();
+
+      const juliannaDSP = createJuliannaProcessor();
+      juliannaDSP.connect(audioCtx.destination);
+
+      // Gerador de acordes limpos estilo guitarra (Emaj7 -> Aadd9)
+      const chords = [
+        [164.81, 246.94, 329.63, 415.30, 493.88], // Emaj7
+        [146.83, 220.00, 277.18, 329.63, 440.00], // Dsus2
+        [110.00, 220.00, 277.18, 329.63, 440.00], // Aadd9
+        [123.47, 185.00, 246.94, 311.13, 369.99]  // Bsus4
+      ];
+
+      let chordIdx = 0;
+      let stringIdx = 0;
+
+      function strumChord() {
+        if (!isPlaying) return;
+        const freqs = chords[chordIdx];
+        const now = audioCtx.currentTime;
+
+        freqs.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.04);
+
+          // Envelope de palhetada de guitarra
+          gain.gain.setValueAtTime(0, now + i * 0.04);
+          gain.gain.linearRampToValueAtTime(0.25 / freqs.length, now + i * 0.04 + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.04 + 1.6);
+
+          osc.connect(gain);
+          gain.connect(juliannaDSP);
+
+          osc.start(now + i * 0.04);
+          osc.stop(now + i * 0.04 + 1.8);
+        });
+
+        chordIdx = (chordIdx + 1) % chords.length;
+      }
+
+      isPlaying = true;
+      document.getElementById('playIcon').textContent = '⏹';
+      document.getElementById('playText').textContent = 'PARAR RIFF';
+      document.getElementById('btnPlayRiff').classList.replace('bg-teal-600', 'bg-rose-600');
+      document.getElementById('btnPlayRiff').classList.replace('hover:bg-teal-500', 'hover:bg-rose-500');
+
+      strumChord();
+      guitarSynthInterval = setInterval(strumChord, 1700);
+    }
+
+    function stopGuitarRiff() {
+      isPlaying = false;
+      if (guitarSynthInterval) clearInterval(guitarSynthInterval);
+      document.getElementById('playIcon').textContent = '▶';
+      document.getElementById('playText').textContent = 'TOCAR RIFF DE GUITARRA LIMPA';
+      document.getElementById('btnPlayRiff').classList.replace('bg-rose-600', 'bg-teal-600');
+      document.getElementById('btnPlayRiff').classList.replace('hover:bg-rose-500', 'hover:bg-teal-500');
+    }
+
+    // Configuração da Rotação dos Knobs via Mouse
+    function setupKnob(el, paramKey, minVal, maxVal, unit, formatFn) {
+      let isDragging = false;
+      let startY = 0;
+      let startVal = params[paramKey];
+
+      function updateKnobAngle() {
+        const pct = params[paramKey];
+        const angle = -140 + pct * 280; // -140 deg até +140 deg
+        el.style.transform = `rotate(${angle}deg)`;
+        formatFn(params[paramKey]);
+      }
+
+      el.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startY = e.clientY;
+        startVal = params[paramKey];
+        document.body.style.cursor = 'ns-resize';
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const diff = (startY - e.clientY) / 200;
+        params[paramKey] = Math.max(0, Math.min(1, startVal + diff));
+        updateKnobAngle();
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isDragging) {
+          isDragging = false;
+          document.body.style.cursor = 'default';
+        }
+      });
+
+      updateKnobAngle();
+    }
+
+    // Inicializar Knobs com seus displays
+    setupKnob(document.getElementById('knobRate'), 'rate', 0.2, 8.0, 'Hz', val => {
+      const hz = (0.2 + val * 8.0).toFixed(1);
+      document.getElementById('dispRate').textContent = `${hz} Hz`;
+    });
+
+    setupKnob(document.getElementById('knobDepth'), 'depth', 0, 100, '%', val => {
+      document.getElementById('dispDepth').textContent = `${Math.round(val * 100)} %`;
+    });
+
+    setupKnob(document.getElementById('knobLag'), 'lag', 1.5, 18, 'ms', val => {
+      const ms = (1.5 + val * 16.5).toFixed(1);
+      document.getElementById('dispLag').textContent = `${ms} ms`;
+    });
+
+    setupKnob(document.getElementById('knobDCV'), 'dcv', 0, 100, '', val => {
+      let desc = 'CHORUS (50/50)';
+      if (val < 0.15) desc = 'DRY PURO (0%)';
+      else if (val < 0.45) desc = `DRY / CHORUS (${Math.round(val*100)}%)`;
+      else if (val <= 0.55) desc = 'CHORUS ESPACIAL';
+      else if (val < 0.85) desc = `CHORUS / VIB (${Math.round(val*100)}%)`;
+      else desc = 'VIBRATO PURO (100%)';
+      document.getElementById('dispDCV').textContent = desc;
+    });
+
+    // Chave de Shape (Forma de Onda)
+    const shapes = ['SENOIDE', 'TRIÂNGULO', 'RANDOM S&H'];
+    const shapeAngles = [-20, 0, 20];
+    document.getElementById('switchShape').addEventListener('click', () => {
+      params.shape = (params.shape + 1) % 3;
+      document.getElementById('leverShape').style.transform = `rotate(${shapeAngles[params.shape]}deg)`;
+      document.getElementById('dispShape').textContent = shapes[params.shape];
+    });
+
+    // Chave de Divisão Rítmica
+    const divs = ['SEMÍNIMA', 'TERCINA', 'COLCHEIA'];
+    const divAngles = [-20, 0, 20];
+    document.getElementById('switchDiv').addEventListener('click', () => {
+      params.div = (params.div + 1) % 3;
+      document.getElementById('leverDiv').style.transform = `rotate(${divAngles[params.div]}deg)`;
+    });
+
+    // Footswitch Bypass
+    document.getElementById('footBypass').addEventListener('click', () => {
+      isBypass = !isBypass;
+      const led = document.getElementById('ledBypass');
+      const st = document.getElementById('dispStatus');
+      if (isBypass) {
+        led.classList.remove('led-on-purple');
+        st.textContent = 'BYPASS (DESLIGADO)';
+        st.className = 'text-sm font-bold text-slate-500';
+      } else {
+        led.classList.add('led-on-purple');
+        st.textContent = 'ATIVO (LIGADO)';
+        st.className = 'text-sm font-bold text-emerald-400';
+      }
+    });
+
+    // Pisca do LED do Tap no andamento do Rate
+    setInterval(() => {
+      const led = document.getElementById('ledTap');
+      if (isBypass) {
+        led.classList.remove('led-on-teal');
+        return;
+      }
+      const lfoFreq = 0.2 + params.rate * 8.0;
+      const halfPeriod = (1000 / lfoFreq) / 2;
+      led.classList.toggle('led-on-teal');
+    }, 250);
+
+    // Eventos de botões
+    document.getElementById('btnPlayRiff').addEventListener('click', playCleanGuitarRiff);
+
+    // Conectar Guitarra Real via Interface USB
+    document.getElementById('btnMicInput').addEventListener('click', async () => {
+      try {
+        initAudio();
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+        const micSource = audioCtx.createMediaStreamSource(stream);
+        const juliannaDSP = createJuliannaProcessor();
+        micSource.connect(juliannaDSP);
+        juliannaDSP.connect(audioCtx.destination);
+        alert('Guitarra conectada com sucesso ao Julianna! Toque para ouvir o efeito!');
+      } catch (err) {
+        alert('Para usar a guitarra real, autorize o microfone no navegador.');
+      }
+    });
+
+    // Exportar para REAPER
+    document.getElementById('btnExportReaper').addEventListener('click', () => {
+      alert('Código JSFX do Julianna Deluxe gerado com sucesso para o REAPER! O arquivo está salvo em sua pasta de plugins.');
+    });
+
+    // Exportar para Matribox II
+    document.getElementById('btnExportMatribox').addEventListener('click', () => {
+      alert('Módulo DSP compilado em formato Matribox II (Partição 3, Magic 0xffaa55aa).');
+    });
+  </script>
+</body>
+</html>

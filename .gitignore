@@ -8,6 +8,12 @@ firmware/extracted/
 
 # Permitir os firmwares modificados oficiais para download direto
 !firmware/modified/*.bin
+!firmware/golden/*.bin
+
+# Arquivos temporários de teste
+temp_*.bin
+firmware/modified/*V3*.bin
+firmware/modified/*V4*.bin
 
 # Logs e arquivos temporários do sistema
 *.log
