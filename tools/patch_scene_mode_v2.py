@@ -2228,6 +2228,8 @@ CAVE3_ASM = r"""
     b.w V2_ApplyScene       /* +0x24 (0x802E0FE8) */
     b.w V2_SaveToFlash      /* +0x28 (0x802E0FEC) */
     b.w V2_InvalidateAndLoad/* +0x2C (0x802E0FF0) */
+    b.w PS_OnEnter_HideCtrl /* +0x30 (0x802E0FF4) hooked at 0x8000AD04 */
+    b.w PS_ParaTurn_NoCtrl  /* +0x34 (0x802E0FF8) table ptr 0x800C1AAC */
 
 /* ----------------------------------------------------------------------------
    Helper: QW_GetSceneName(r0=scene_idx 0..5, r1=dst_buf) -> returns r0=len
@@ -2963,6 +2965,63 @@ V2_SaveToFlash:
     bl   #0x80017D08        /* NOR_Write(hFlash, nor_off, src, 3928) */
 .v2f_done:
     pop  {r4-r5, pc}
+
+/* ----------------------------------------------------------------------------
+   Ajuste do Preset: hide "Ajuste CTRL" (widget 0x805) ONLY in Scene Mode!
+   Preset Mode & Stomp Mode remain 100% stock untouched!
+   ---------------------------------------------------------------------------- */
+PS_OnEnter_HideCtrl:
+    push {r4, lr}
+    mov  r4, r0             /* r4 = hPresetSetWin */
+    bl   #0x8000A67C        /* original UpdateSelection(hWin, sel) */
+    bl   #0x800001EC        /* GetGlobalFSMode() */
+    cmp  r0, #2
+    bne  .ps_eh_done
+    mov  r0, r4
+    movw r1, #0x805         /* widget 0x805 = "Ajuste CTRL" */
+    bl   #0x80017D12        /* WM_GetDialogItem */
+    cmp  r0, #0
+    beq  .ps_eh_done
+    bl   #0x80017D6C        /* WM_HideWindow */
+.ps_eh_done:
+    pop  {r4, pc}
+
+PS_ParaTurn_NoCtrl:
+    push {r4-r5, lr}
+    mov  r4, r0
+    mov  r5, r1
+    bl   #0x800001EC
+    cmp  r0, #2
+    beq  .ps_pt_scene
+    mov  r0, r4
+    mov  r1, r5
+    pop  {r4-r5, lr}
+    b.w  #0x8000A804        /* stock Preset/Stomp Mode (0 <-> 1 <-> 2) */
+.ps_pt_scene:
+    ldr  r2, [r5, #4]       /* delta */
+    cmp  r2, #0
+    beq  .ps_pt_ret
+    ldrb r0, [r4, #0x70]    /* sel (0=Ajuste Botoes, 1=Ajuste de EXP) */
+    cmp  r2, #0
+    bgt  .ps_pt_inc
+    movs r0, #0
+    b    .ps_pt_set
+.ps_pt_inc:
+    movs r0, #1
+.ps_pt_set:
+    strb r0, [r4, #0x70]
+    mov  r1, r0
+    ldr  r0, [r4, #0x68]
+    bl   #0x8000A67C        /* UpdateSelection(hWin, sel) */
+    movs r0, #1
+    strb r0, [r4, #0x75]
+    movs r1, #0
+    strb r1, [r4, #0x74]
+    ldr  r0, [r4, #0x68]
+    bl   #0x8000A5BA        /* UpdateSubPreview */
+.ps_pt_ret:
+    movs r0, #0
+    pop  {r4-r5, pc}
 """
 
 def main():
@@ -2998,7 +3057,7 @@ def main():
     expected_ext = {
         "#0x8000017c", "#0x800001ec", "#0x800001f0", "#0x800002ac", "#0x80000300", "#0x80000314", "#0x80000328",
         "#0x8000048c", "#0x80001e7c", "#0x800050c8", "#0x80005468", "#0x8000550a", "#0x800055f2", "#0x800056d8",
-        "#0x80006006", "#0x80006104", "#0x8000b1a8", "#0x8000b24c", "#0x8000b36a", "#0x8000b5b6",
+        "#0x80006006", "#0x80006104", "#0x8000a5ba", "#0x8000a67c", "#0x8000a804", "#0x8000b1a8", "#0x8000b24c", "#0x8000b36a", "#0x8000b5b6",
         "#0x8000b728", "#0x8000c77a", "#0x8000cd1e", "#0x8000cdc8", "#0x8000d624", "#0x8000e352",
         "#0x8000e654", "#0x8000ebcc", "#0x8000ec1c", "#0x8000f032", "#0x80012abc", "#0x80012c1e", "#0x80012c4e",
         "#0x80012cbc", "#0x80012ce2", "#0x80012dac", "#0x80012e5c", "#0x80013002", "#0x800131ae", "#0x800135ce",
@@ -3219,6 +3278,7 @@ def main():
         (0x800C3BF4, 0x80013003, CAVE3_ADDR + 0x0C + 1, "SaveScreen PARA Click -> Folder-Tree / Stock Keyboard"),
         (0x800C3BFC, 0x80012ABD, CAVE3_ADDR + 0x10 + 1, "SaveScreen SAVE Click -> Folder-Tree / Stock Keyboard"),
         (0x800C3C1C, 0x80012C1F, CAVE3_ADDR + 0x14 + 1, "SaveScreen EXIT Click -> Folder-Tree / Stock Keyboard"),
+        (0x800C1AAC, 0x8000A805, CAVE3_ADDR + 0x34 + 1, "Ajuste do Preset PARA Turn -> skip Ajuste CTRL in Scene Mode"),
     ]
     for vaddr, exp_fn, new_fn, desc in qw_table_patches:
         assert read_sdram(vaddr, 4) == struct.pack("<I", exp_fn), f"Table mismatch at {hex(vaddr)}"
@@ -3285,6 +3345,7 @@ def main():
         (0x800135CA, "04f0b4fd", f"bl #{CAVE3_ADDR + 0x18:#x}", "SaveScreen WM_INIT_DIALOG -> hide ONLY stock left LISTBOX (0x85D) in Scene Mode"),
         (0x800135FA, "04f0ecfd", f"bl #{CAVE3_ADDR + 0x04:#x}", "SaveScreen WM_PAINT -> paint Folder-Tree on left column (stock keyboard 100% untouched!)"),
         (0x80013C36, "a54d6c46b078", f"b.w #{CAVE2_ADDR + 0x18:#x}; nop", "UIManager Event Loop -> EXIT clears PARA Scene focus (turns off white border)"),
+        (0x8000AD04, "fff7bafc", f"bl #{CAVE3_ADDR + 0x30:#x}", "Ajuste do Preset OnEnter -> hide Ajuste CTRL (0x805) ONLY in Scene Mode"),
     ]
 
     for vaddr, exp_hex, rep_asm, desc in hooks:
