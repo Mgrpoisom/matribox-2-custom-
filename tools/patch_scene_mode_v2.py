@@ -3261,6 +3261,81 @@ def main():
     write_sdram(WM_FONT_ADDR, wm_font_struct + wm_prop_struct + bytes(ci_blob) + bytes(glyph_blob))
     print(f"  [OK] 0x{WM_FONT_ADDR:08X} ({total_wm_bytes}B): Custom 76px native HD AA4 watermark font ('A'..'F')")
 
+    # 1c3. Replace Boot Splash GIF #2 ("SONICAKE" @ 0x801E8804, 32,985B, 23 frames)
+    #      with animated Dark Studio "UmbraFx / CUSTOM DSP" cyan glow intro!
+    #      (GIF #0 Bokeh & GIF #1 "MATRIBOX II" remain 100% untouched!)
+    from io import BytesIO
+    from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+    GIF2_ADDR = 0x801E8804
+    GIF2_MAX = 32985
+    assert read_sdram(GIF2_ADDR, 6) == b"GIF89a", "GIF #2 header mismatch at 0x801E8804!"
+    gw, gh = 480, 272
+    pal = [0, 0, 0]
+    for i in range(1, 16):
+        t = i / 15.0
+        pal.extend([
+            min(255, int(round(4 + 161 * (t ** 1.6)))),
+            min(255, int(round(18 + 225 * (t ** 1.1)))),
+            min(255, int(round(30 + 225 * (t ** 0.85)))),
+        ])
+    for i in range(16):
+        t = (i + 1) / 16.0
+        pal.extend([
+            min(255, int(round(10 + 238 * t))),
+            min(255, int(round(16 + 234 * t))),
+            min(255, int(round(24 + 228 * t))),
+        ])
+    pal += [0] * (768 - len(pal))
+    pal_img = Image.new("P", (1, 1))
+    pal_img.putpalette(pal)
+
+    f_main = ImageFont.truetype(r"C:\Windows\Fonts\segoeuib.ttf", 72)
+    f_sub = ImageFont.truetype(r"C:\Windows\Fonts\bahnschrift.ttf", 16)
+    dt = ImageDraw.Draw(Image.new("RGBA", (gw, gh), (0, 0, 0, 0)))
+    b1 = dt.textbbox((0, 0), "Umbra", font=f_main)
+    b2 = dt.textbbox((0, 0), "Fx", font=f_main)
+    w1, w2 = b1[2] - b1[0], b2[2] - b2[0]
+    x0 = (gw - (w1 + w2 + 4)) // 2
+    y0 = 86
+
+    m_um = Image.new("L", (gw, gh), 0)
+    ImageDraw.Draw(m_um).text((x0 - b1[0], y0 - b1[1]), "Umbra", font=f_main, fill=255)
+    m_fx = Image.new("L", (gw, gh), 0)
+    ImageDraw.Draw(m_fx).text((x0 + w1 + 4 - b2[0], y0 - b2[1]), "Fx", font=f_main, fill=255)
+    g_fx_m = m_fx.filter(ImageFilter.GaussianBlur(radius=9))
+    g_um_m = m_um.filter(ImageFilter.GaussianBlur(radius=6))
+
+    sub_txt = "C U S T O M   D S P"
+    bs = dt.textbbox((0, 0), sub_txt, font=f_sub)
+    m_sub = Image.new("L", (gw, gh), 0)
+    ImageDraw.Draw(m_sub).text(((gw - (bs[2] - bs[0])) // 2 - bs[0], 186 - bs[1]), sub_txt, font=f_sub, fill=255)
+
+    g_frames = []
+    for f in range(23):
+        t = min(1.0, (f + 1) / 11.0)
+        ease = 1.0 - (1.0 - t) ** 3
+        pulse = 0.85 + 0.15 * (1.0 - abs((f - 15) / 7.0)) if f >= 10 else ease
+        im = Image.new("RGB", (gw, gh), (0, 0, 0))
+        im = Image.composite(Image.new("RGB", (gw, gh), (30, 175, 245)), im, g_fx_m.point(lambda v: int(v * 0.55 * pulse)))
+        im = Image.composite(Image.new("RGB", (gw, gh), (24, 130, 200)), im, g_um_m.point(lambda v: int(v * 0.28 * ease)))
+        im = Image.composite(Image.new("RGB", (gw, gh), (244, 248, 255)), im, m_um.point(lambda v: int(v * ease)))
+        im = Image.composite(Image.new("RGB", (gw, gh), (92, 215, 255)), im, m_fx.point(lambda v: int(v * ease)))
+        lh = int(round(136 * ease))
+        if lh > 2:
+            ImageDraw.Draw(im).rectangle([gw // 2 - lh, 173, gw // 2 + lh, 175], fill=(56, 189, 248))
+        st = max(0.0, min(1.0, (f - 5) / 9.0))
+        if st > 0:
+            im = Image.composite(Image.new("RGB", (gw, gh), (140, 200, 235)), im, m_sub.point(lambda v: int(v * st)))
+        g_frames.append(im.quantize(palette=pal_img, dither=Image.Dither.NONE))
+
+    bio = BytesIO()
+    g_frames[0].save(bio, format="GIF", save_all=True, append_images=g_frames[1:], duration=40, loop=0, optimize=True)
+    umbrafx_gif = bio.getvalue()
+    assert len(umbrafx_gif) <= GIF2_MAX, f"UmbraFx GIF overflow: {len(umbrafx_gif)} > {GIF2_MAX}"
+    write_sdram(GIF2_ADDR, umbrafx_gif + b"\x00" * (GIF2_MAX - len(umbrafx_gif)))
+    print(f"  [OK] 0x{GIF2_ADDR:08X} ({len(umbrafx_gif)}B / {GIF2_MAX}B): Boot Splash GIF #2 -> UmbraFx CUSTOM DSP intro!")
+
     # 1d. Clip Chain Screen Preset Name widget (0x801 @ 0x800C26C0) width 250 -> 212px (x=85..297)
     #     so even long factory preset names + '*' NEVER overlap the [A..F] Scene badge at x=302..328!
     assert read_sdram(0x800C26CE, 2) == struct.pack("<H", 250)
