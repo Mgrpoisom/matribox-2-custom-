@@ -37,6 +37,9 @@ USER_FLASH_SIZE = 0x1000000 - USER_FLASH_BASE  # 9MB user presets & IRs
 USER_GLOBALS_PATH = os.path.join(BASE_DIR, "user_globals.bin")
 USER_GLOBALS_BASE = 0x4C0000
 USER_GLOBALS_SIZE = 0x20000  # 128KB global settings & active preset/mode state
+USER_SCENES_PATH = os.path.join(BASE_DIR, "user_scenes_v2.bin")
+USER_SCENES_BASE = 0x380000
+USER_SCENES_SIZE = 0xC6000   # 792KB (198 presets x 4KB) Scene Mode V2 inside real 8MB NOR Flash!
 EXPECTED_SIZE = 5447156
 LCD_W = 480
 LCD_H = 272
@@ -144,7 +147,11 @@ class NativeMatriboxVM:
         self.flex_rx_fifo = chunk
 
     def _is_user_flash_addr(self, addr):
-        return (USER_GLOBALS_BASE <= addr < USER_GLOBALS_BASE + USER_GLOBALS_SIZE) or (addr >= USER_FLASH_BASE)
+        return (
+            (USER_GLOBALS_BASE <= addr < USER_GLOBALS_BASE + USER_GLOBALS_SIZE)
+            or (USER_SCENES_BASE <= addr < USER_SCENES_BASE + USER_SCENES_SIZE)
+            or (addr >= USER_FLASH_BASE)
+        )
 
     def _save_user_flash(self):
         if not self.user_flash_dirty or self.nor_flash is None:
@@ -159,6 +166,10 @@ class NativeMatriboxVM:
             with open(tmp_p, "wb") as f:
                 f.write(self.nor_flash[USER_FLASH_BASE : USER_FLASH_BASE + USER_FLASH_SIZE])
             os.replace(tmp_p, USER_FLASH_PATH)
+            tmp_s = USER_SCENES_PATH + ".tmp"
+            with open(tmp_s, "wb") as f:
+                f.write(self.nor_flash[USER_SCENES_BASE : USER_SCENES_BASE + USER_SCENES_SIZE])
+            os.replace(tmp_s, USER_SCENES_PATH)
             self.user_flash_dirty = False
             print("[USER FLASH] Presets e configuracoes globais salvos!", flush=True)
         except Exception as e:
@@ -437,6 +448,14 @@ class NativeMatriboxVM:
                 print(f"[USER FLASH] Carregado presets e configuracoes globais salvos!", flush=True)
             except Exception as e:
                 print(f"[USER FLASH] Aviso ao ler user_flash.bin: {e}", flush=True)
+        if os.path.exists(USER_SCENES_PATH):
+            try:
+                with open(USER_SCENES_PATH, "rb") as sf:
+                    ssaved = sf.read(USER_SCENES_SIZE)
+                nor[USER_SCENES_BASE : USER_SCENES_BASE + len(ssaved)] = ssaved
+                print(f"[USER FLASH] Carregado Scene Mode V2 (0x380000)!", flush=True)
+            except Exception as e:
+                print(f"[USER FLASH] Aviso ao ler user_scenes_v2.bin: {e}", flush=True)
         self.nor_flash = nor
         emu.mem_write(0x60000000, bytes(nor))
 

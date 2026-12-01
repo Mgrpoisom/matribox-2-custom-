@@ -2839,7 +2839,7 @@ V2_EnsureLoaded:
     ldr  r0, [r0]           /* hFlash */
     cmp  r0, #0
     beq  .v2e_init_fresh
-    ldr  r1, =0x00D00000
+    ldr  r1, =0x00380000    /* 8MB physical NOR Flash safe gap (0x380000..0x445FFF = 198x4KB!) */
     add  r1, r1, r4, lsl #12
     mov  r2, r5             /* dst = 0x81DF0000 */
     movw r3, #3928
@@ -2955,7 +2955,7 @@ V2_SaveToFlash:
     ldr  r0, [r0]           /* hFlash */
     cmp  r0, #0
     beq  .v2f_done
-    ldr  r1, =0x00D00000
+    ldr  r1, =0x00380000    /* 8MB physical NOR Flash safe gap (0x380000..0x445FFF = 198x4KB!) */
     add  r1, r1, r4, lsl #12
     push {r0, r1}
     bl   #0x80017CFE        /* NOR_EraseSector_4KB(hFlash, nor_off) */

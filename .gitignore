@@ -24,5 +24,6 @@ Thumbs.db
 # Estado temporário em tempo de execução do emulador
 emulator/user_flash.bin
 emulator/user_globals.bin
+emulator/user_scenes_v2.bin
 emulator/*.tmp
 **/__pycache__/
