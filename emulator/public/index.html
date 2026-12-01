@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sonicake Matribox II — Emulador Desktop Real</title>
+  <style>
+    * { box-sizing: border-box; user-select: none; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #080a0e;
+      color: #e2e8f0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Slim Desktop App Toolbar */
+    .topbar {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 16px;
+      background: #0e121a;
+      border-bottom: 1px solid #1e293b;
+      z-index: 20;
+      flex-shrink: 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .status-dot {
+      width: 11px; height: 11px; border-radius: 50%;
+      background: #64748b; box-shadow: 0 0 8px #64748b;
+    }
+    .status-dot.BOOTING { background: #f59e0b; box-shadow: 0 0 12px #f59e0b; animation: pulse 0.7s infinite; }
+    .status-dot.RUNNING { background: #22c55e; box-shadow: 0 0 12px #22c55e; }
+    .status-dot.HARDFAULT { background: #ef4444; box-shadow: 0 0 14px #ef4444; animation: pulse 0.35s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    .brand-title { font-weight: 800; font-size: 13px; letter-spacing: 0.6px; color: #f8fafc; }
+    .brand-sub { font-size: 11px; color: #94a3b8; }
+
+    .controls-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    select, button.ui-btn, label.ui-btn {
+      background: #1e293b; color: #f1f5f9; border: 1px solid #334155;
+      border-radius: 6px; padding: 5px 10px; font-size: 11.5px; font-weight: 600;
+      cursor: pointer; transition: background 0.12s, border-color 0.12s;
+    }
+    select { max-width: 440px; }
+    select:hover, button.ui-btn:hover, label.ui-btn:hover { background: #334155; border-color: #64748b; }
+    button.ui-btn.primary { background: #0284c7; border-color: #38bdf8; }
+    button.ui-btn.primary:hover { background: #0369a1; }
+    button.ui-btn.danger { background: #7f1d1d; border-color: #ef4444; color: #fecaca; }
+    button.ui-btn.danger:hover { background: #991b1b; }
+    #fileUpload { display: none; }
+
+    /* Main Pedal Area (MATHEMATICALLY LOCKED 1376:768 ASPECT RATIO — ZERO STRETCHING!) */
+    .workspace {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .stage {
+      position: relative;
+      width: min(96vw, calc((100vh - 104px) * 1.7916667));
+      height: min(calc(100vh - 104px), calc(96vw / 1.7916667));
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.9);
+      background: #090b0f;
+      flex-shrink: 0;
+    }
+    .faceplate-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: fill;
+      pointer-events: none;
+    }
+
+    /* EXACT 4.3" REAL LCD OVERLAY (measured from v2 HD photo: x=242..705, y=78..363) */
+    .lcd-wrap {
+      position: absolute;
+      left: 17.587%;
+      top: 10.156%;
+      width: 33.721%;
+      height: 37.240%;
+      background: #000;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #lcdCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: fill;
+    }
+
+    #lcdOverlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      font-family: Consolas, monospace;
+      pointer-events: none;
+    }
+    #lcdOverlay.booting {
+      display: flex;
+      background: rgba(8, 10, 16, 0.92);
+      color: #facc15;
+    }
+    #lcdOverlay.crash {
+      display: flex;
+      background: rgba(125, 8, 8, 0.95);
+      border: 3px solid #ef4444;
+      color: #fff;
+    }
+    #lcdOverlay .crash-title { font-size: 16px; font-weight: 800; color: #fde047; margin-bottom: 8px; }
+    #lcdOverlay .crash-msg { font-size: 12px; line-height: 1.45; color: #fecaca; word-break: break-word; }
+
+    /* Interactive Hotspots over Real Physical Hardware */
+    .hotspot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      border-radius: 50%;
+      background: transparent;
+      border: 2px solid transparent;
+      transition: border-color 0.1s, box-shadow 0.1s, background 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hotspot:hover {
+      border-color: rgba(56, 189, 248, 0.85);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.5);
+      background: rgba(56, 189, 248, 0.1);
+    }
+    .hotspot:active, .hotspot.pressed {
+      border-color: #facc15;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.8);
+      background: rgba(250, 204, 21, 0.2);
+    }
+    .hotspot.capsule { border-radius: 999px; transition: box-shadow 0.1s, background 0.1s, border-color 0.1s; }
+    .hotspot.capsule.led-on {
+      background: rgba(254, 240, 138, 0.36);
+      border-color: rgba(253, 224, 71, 0.9);
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.85), inset 0 0 6px rgba(255, 255, 255, 0.65);
+    }
+    .hotspot.knob::after {
+      content: '⟲ ⟳';
+      font-size: 10px;
+      color: rgba(255,255,255,0);
+      font-weight: 700;
+      text-shadow: 0 1px 3px #000;
+    }
+    .hotspot.knob:hover::after { color: rgba(255,255,255,0.95); }
+
+    .hotspot[data-tip]:hover::before {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(10, 15, 28, 0.96);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Separate Physical RGB LED Lenses next to Footswitches (100% driven by real firmware 0x10DB4!) */
+    .led-lens {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 2.35%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      pointer-events: none;
+      transition: background 0.06s, box-shadow 0.06s;
+      background: radial-gradient(circle at 35% 35%, #334155 0%, #0f172a 65%, #020617 100%);
+      border: 1px solid rgba(100, 116, 139, 0.65);
+    }
+    .led-lens.off {
+      background: radial-gradient(circle at 35% 35%, #334155 0%, #0f172a 65%, #020617 100%);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9);
+    }
+    .led-lens.red {
+      background: radial-gradient(circle, #fecaca 15%, #ef4444 65%, #991b1b 100%);
+      box-shadow: 0 0 16px #ef4444, 0 0 6px #fca5a5;
+    }
+    .led-lens.green {
+      background: radial-gradient(circle, #bbf7d0 15%, #22c55e 65%, #166534 100%);
+      box-shadow: 0 0 16px #22c55e, 0 0 6px #86efac;
+    }
+    .led-lens.yellow {
+      background: radial-gradient(circle, #fef08a 15%, #eab308 65%, #a16207 100%);
+      box-shadow: 0 0 16px #facc15, 0 0 6px #fef08a;
+    }
+    .led-lens.blue {
+      background: radial-gradient(circle, #bae6fd 15%, #38bdf8 65%, #0284c7 100%);
+      box-shadow: 0 0 16px #38bdf8, 0 0 6px #bae6fd;
+    }
+    .led-lens.magenta {
+      background: radial-gradient(circle, #f5d0fe 15%, #d946ef 65%, #86198f 100%);
+      box-shadow: 0 0 16px #e879f9, 0 0 6px #f5d0fe;
+    }
+    .led-lens.cyan {
+      background: radial-gradient(circle, #a5f3fc 15%, #06b6d4 65%, #0e7490 100%);
+      box-shadow: 0 0 16px #22d3ee, 0 0 6px #a5f3fc;
+    }
+    .led-lens.white {
+      background: radial-gradient(circle, #ffffff 35%, #f1f5f9 75%, #cbd5e1 100%);
+      box-shadow: 0 0 18px #ffffff, 0 0 9px #e0f2fe;
+    }
+
+    /* EXP Pedal interactive zone */
+    .exp-zone {
+      position: absolute;
+      left: 72.8%; top: 8.5%; width: 21.8%; height: 85.5%;
+      cursor: ns-resize;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      overflow: hidden;
+    }
+    .exp-zone:hover { border-color: rgba(56, 189, 248, 0.45); }
+    #expFill {
+      width: 100%; height: 0%;
+      background: linear-gradient(to top, rgba(56,189,248,0.28), rgba(56,189,248,0.04));
+      pointer-events: none;
+    }
+
+    /* Bottom Telemetry Bar */
+    .bottombar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 16px;
+      background: #0b0f17;
+      border-top: 1px solid #1e293b;
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      color: #94a3b8;
+      flex-shrink: 0;
+    }
+    .telemetry-pills { display: flex; gap: 10px; align-items: center; }
+    .pill { background: #111827; border: 1px solid #1f2937; padding: 2px 8px; border-radius: 4px; }
+    .pill b { color: #38bdf8; }
+    .pill.ok b { color: #4ade80; }
+    .pill.err b { color: #f87171; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP STUDIO BAR -->
+  <div class="topbar">
+    <div class="brand">
+      <div id="statusDot" class="status-dot"></div>
+      <div>
+        <div class="brand-title">SONICAKE MATRIBOX II — MOTOR NATIVO C++ x64 (ARM JIT)</div>
+        <div id="fwSubtitle" class="brand-sub">Inicializando...</div>
+      </div>
+    </div>
+
+    <div class="controls-row">
+      <select id="fwSelect" title="Escolha um firmware .bin"></select>
+      <button class="ui-btn primary" id="btnLoadSelected">⚡ Dar Boot</button>
+      <label class="ui-btn" for="fileUpload">📂 Subir .BIN</label>
+      <input type="file" id="fileUpload" accept=".bin" />
+      <button class="ui-btn danger" id="btnCorruptTest">💥 Testar Corrompido</button>
+      <button class="ui-btn" id="btnComboTuner">🎵 A+B Tuner</button>
+      <button class="ui-btn" id="btnComboLooper">🔁 B+C Looper</button>
+    </div>
+  </div>
+
+  <!-- EXACT HD MATRIBOX II CHASSIS -->
+  <div class="workspace">
+    <div class="stage" id="pedalStage">
+      <img src="/matribox_hd.jpg" alt="Sonicake Matribox II" class="faceplate-img" />
+
+      <!-- LIVE 480x272 REAL SEGGER emWin SCREEN -->
+      <div class="lcd-wrap">
+        <canvas id="lcdCanvas" width="480" height="272"></canvas>
+        <div id="lcdOverlay">
+          <div class="crash-title" id="crashTitle">⚠ HARDFAULT / FIRMWARE CORROMPIDO ⚠</div>
+          <div class="crash-msg" id="crashMsg"></div>
+        </div>
+      </div>
+
+      <!-- LEFT OF LCD: MASTER, GLOBAL (id=11), DRUM (id=12) -->
+      <div class="hotspot knob" style="left:10.2%; top:23.2%; width:6.8%; height:12.0%;"
+           data-tip="MASTER (Scroll: ajustar volume)" data-knob-adc="0"></div>
+      <div class="hotspot" style="left:7.3%; top:37.9%; width:3.2%; height:5.6%;"
+           data-tip="GLOBAL (Clique: Menu Global)" data-btn="11"></div>
+      <div class="hotspot" style="left:13.0%; top:37.9%; width:3.2%; height:5.6%;"
+           data-tip="DRUM (Esq: Liga/Desl Bateria | Dir: Menu Drum)" data-btn="12"></div>
+
+      <!-- RIGHT OF LCD: PARA (enc=0, click=15), EXIT (id=13), SAVE (id=14) -->
+      <div class="hotspot knob" style="left:57.8%; top:23.2%; width:6.8%; height:12.0%;"
+           data-tip="PARA (Scroll: Girar | Esq: Confirmar | Dir: Pág)" data-encoder="0" data-btn="15"></div>
+      <div class="hotspot" style="left:54.9%; top:37.9%; width:3.2%; height:5.6%;"
+           data-tip="EXIT / VOLTAR (Tecla Esc)" data-btn="13"></div>
+      <div class="hotspot" style="left:60.6%; top:37.9%; width:3.2%; height:5.6%;"
+           data-tip="SAVE (Esq: Salvar Preset | Dir: Quick Save)" data-btn="14"></div>
+
+      <!-- 3 PARAMETER QUICK KNOBS (Encoders 1, 2, 3) -->
+      <div class="hotspot knob" style="left:22.5%; top:55.2%; width:5.8%; height:10.2%;"
+           data-tip="KNOB 1 (Scroll: Girar | Esq:+1 | Dir:-1)" data-encoder="1"></div>
+      <div class="hotspot knob" style="left:34.0%; top:55.2%; width:5.8%; height:10.2%;"
+           data-tip="KNOB 2 (Scroll: Girar | Esq:+1 | Dir:-1)" data-encoder="2"></div>
+      <div class="hotspot knob" style="left:45.5%; top:55.2%; width:5.8%; height:10.2%;"
+           data-tip="KNOB 3 (Scroll: Girar | Esq:+1 | Dir:-1)" data-encoder="3"></div>
+
+      <!-- 9 MODULE CAPSULE BUTTONS (id=0..8) -->
+      <div class="hotspot capsule" style="left:12.9%; top:66.2%; width:4.0%; height:3.4%;" data-tip="FX 1 (Esq: Editar | Dir: Liga/Desliga)" data-btn="0"></div>
+      <div class="hotspot capsule" style="left:18.2%; top:66.2%; width:4.0%; height:3.4%;" data-tip="FX 2 (Esq: Editar | Dir: Liga/Desliga)" data-btn="1"></div>
+      <div class="hotspot capsule" style="left:23.4%; top:66.2%; width:4.0%; height:3.4%;" data-tip="AMP (Esq: Editar | Dir: Liga/Desliga)" data-btn="2"></div>
+      <div class="hotspot capsule" style="left:28.7%; top:66.2%; width:4.0%; height:3.4%;" data-tip="NR (Esq: Editar | Dir: Liga/Desliga)" data-btn="3"></div>
+      <div class="hotspot capsule" style="left:33.9%; top:66.2%; width:4.0%; height:3.4%;" data-tip="CAB (Esq: Editar | Dir: Liga/Desliga)" data-btn="4"></div>
+      <div class="hotspot capsule" style="left:39.2%; top:66.2%; width:4.0%; height:3.4%;" data-tip="EQ (Esq: Editar | Dir: Liga/Desliga)" data-btn="5"></div>
+      <div class="hotspot capsule" style="left:44.4%; top:66.2%; width:4.0%; height:3.4%;" data-tip="MOD / JULIANNA (Esq: Editar | Dir: Liga/Desliga)" data-btn="6"></div>
+      <div class="hotspot capsule" style="left:49.7%; top:66.2%; width:4.0%; height:3.4%;" data-tip="DLY (Esq: Editar | Dir: Liga/Desliga)" data-btn="7"></div>
+      <div class="hotspot capsule" style="left:54.9%; top:66.2%; width:4.0%; height:3.4%;" data-tip="RVB (Esq: Editar | Dir: Liga/Desliga)" data-btn="8"></div>
+
+      <!-- 3 CHROME FOOTSWITCHES + 3 REAL LED LENSES -->
+      <div class="hotspot" style="left:12.2%; top:84.8%; width:6.6%; height:11.6%;"
+           data-tip="FOOTSWITCH ◄ / CTRL 1 (Esq: Click | Segurar/Dir: Hold/Tap)" data-btn="16"></div>
+      <div class="led-lens off" id="ledA" style="left:17.3%; top:82.5%;"></div>
+
+      <div class="hotspot" style="left:34.0%; top:84.8%; width:6.6%; height:11.6%;"
+           data-tip="FOOTSWITCH ► / CTRL 2 (Esq: Click | Segurar/Dir: Hold)" data-btn="17"></div>
+      <div class="led-lens off" id="ledB" style="left:38.8%; top:82.5%;"></div>
+
+      <div class="hotspot" style="left:55.4%; top:84.8%; width:6.6%; height:11.6%;"
+           data-tip="FOOTSWITCH CTRL / TAP (Esq: Click/Tap | Segurar/Dir: Preset⇄Stomp)" data-btn="18"></div>
+      <div class="led-lens off" id="ledC" style="left:60.2%; top:82.5%;"></div>
+
+      <!-- EXP PEDAL -->
+      <div class="exp-zone" id="expZone" title="Arraste para cima/baixo para mover o EXP">
+        <div id="expFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM TELEMETRY BAR -->
+  <div class="bottombar">
+    <div class="telemetry-pills">
+      <div class="pill" id="pillStatus">CPU: <b>INIT</b></div>
+      <div class="pill">PC: <b id="telPc">0x0</b></div>
+      <div class="pill">SDRAM FB: <b id="telFb">0x0</b></div>
+      <div class="pill">FRAMES: <b id="telFrames">0</b></div>
+      <div class="pill">INPUT: <b id="telEvent">—</b></div>
+    </div>
+    <div>
+      Scroll nos knobs gira • Clique direito = Segurar (Hold) • Teclado: ←/→ (PARA), Esc (EXIT)
+    </div>
+  </div>
+
+<script>
+  const canvas = document.getElementById('lcdCanvas');
+  const ctx = canvas.getContext('2d');
+  const imgData = ctx.createImageData(480, 272);
+  const statusDot = document.getElementById('statusDot');
+  const fwSubtitle = document.getElementById('fwSubtitle');
+  const fwSelect = document.getElementById('fwSelect');
+  const lcdOverlay = document.getElementById('lcdOverlay');
+  const crashTitle = document.getElementById('crashTitle');
+  const crashMsg = document.getElementById('crashMsg');
+  const pillStatus = document.getElementById('pillStatus');
+  const telPc = document.getElementById('telPc');
+  const telFb = document.getElementById('telFb');
+  const telFrames = document.getElementById('telFrames');
+  const telEvent = document.getElementById('telEvent');
+  const ledA = document.getElementById('ledA');
+  const ledB = document.getElementById('ledB');
+  const ledC = document.getElementById('ledC');
+  const modBtns = Array.from({ length: 9 }, (_, i) => document.querySelector(`.hotspot.capsule[data-btn="${i}"]`));
+  const LED_COLORS = ['off', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white'];
+
+  function updateHardwareLeds(ledsHex) {
+    if (!ledsHex || ledsHex.length < 24) return;
+    for (let i = 0; i < 9; i++) {
+      const val = parseInt(ledsHex.slice(i * 2, i * 2 + 2), 16) || 0;
+      if (modBtns[i]) modBtns[i].classList.toggle('led-on', (val & 1) !== 0);
+    }
+    const cA = parseInt(ledsHex.slice(18, 20), 16) & 7;
+    const cB = parseInt(ledsHex.slice(20, 22), 16) & 7;
+    const cC = parseInt(ledsHex.slice(22, 24), 16) & 7;
+    ledA.className = 'led-lens ' + LED_COLORS[cA];
+    ledB.className = 'led-lens ' + LED_COLORS[cB];
+    ledC.className = 'led-lens ' + LED_COLORS[cC];
+  }
+
+  let lastFrameVer = -1;
+
+  async function sendEvent(type, id, sub = 0, value = 0, label = '') {
+    telEvent.textContent = label || `T${type} ID${id} S${sub} V${value}`;
+    try {
+      await fetch('/api/event', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type, id, sub, value })
+      });
+    } catch (_) {}
+  }
+
+  // Buttons (Left = short click, Right or Hold >500ms = long-press)
+  document.querySelectorAll('.hotspot[data-btn]').forEach(el => {
+    const id = Number(el.dataset.btn);
+    let holdTimer = null, didHold = false;
+
+    el.addEventListener('mousedown', (e) => {
+      if (e.button === 2) return;
+      didHold = false;
+      el.classList.add('pressed');
+      sendEvent(2, id, 1, 0, `BTN ${id} DOWN`);
+      holdTimer = setTimeout(() => {
+        didHold = true;
+        sendEvent(2, id, 4, 0, `BTN ${id} HOLD`);
+      }, 500);
+    });
+    el.addEventListener('mouseup', (e) => {
+      if (e.button === 2) return;
+      el.classList.remove('pressed');
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+      if (!didHold) sendEvent(2, id, 3, 0, `BTN ${id} CLICK`);
+      else sendEvent(2, id, 5, 0, `BTN ${id} RELEASE`);
+    });
+    el.addEventListener('mouseleave', () => {
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+      el.classList.remove('pressed');
+    });
+    el.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      el.classList.add('pressed');
+      sendEvent(2, id, 4, 0, `BTN ${id} HOLD`);
+      setTimeout(() => { sendEvent(2, id, 5, 0, `BTN ${id} REL`); el.classList.remove('pressed'); }, 150);
+    });
+  });
+
+  // Rotary Encoders (PARA=0, Knob1=1, Knob2=2, Knob3=3)
+  document.querySelectorAll('.hotspot[data-encoder]').forEach(el => {
+    const encId = Number(el.dataset.encoder);
+    el.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 1 : -1;
+      sendEvent(3, encId, 0, delta, `ENC ${encId} (${delta > 0 ? '+1' : '-1'})`);
+    }, { passive: false });
+    if (!el.dataset.btn) {
+      el.addEventListener('click', () => sendEvent(3, encId, 0, 1, `KNOB ${encId} (+1)`));
+      el.addEventListener('contextmenu', (e) => { e.preventDefault(); sendEvent(3, encId, 0, -1, `KNOB ${encId} (-1)`); });
+    }
+  });
+
+  // MASTER Knob ADC
+  const adcVals = { 0: 2048 };
+  document.querySelectorAll('.hotspot[data-knob-adc]').forEach(el => {
+    const adcId = Number(el.dataset.knobAdc);
+    el.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      adcVals[adcId] = Math.max(0, Math.min(4095, (adcVals[adcId] || 2048) + (e.deltaY < 0 ? 180 : -180)));
+      sendEvent(4, adcId, 0, adcVals[adcId], `MASTER ${Math.round(adcVals[adcId]*100/4095)}%`);
+    }, { passive: false });
+  });
+
+  // EXP Pedal
+  const expZone = document.getElementById('expZone');
+  const expFill = document.getElementById('expFill');
+  let draggingExp = false;
+  function updateExp(e) {
+    const r = expZone.getBoundingClientRect();
+    const pct = Math.max(0, Math.min(1, 1 - (e.clientY - r.top) / r.height));
+    expFill.style.height = (pct * 100).toFixed(1) + '%';
+    sendEvent(4, 7, 0, Math.round(pct * 4095), `EXP ${Math.round(pct * 100)}%`);
+  }
+  expZone.addEventListener('mousedown', (e) => { draggingExp = true; updateExp(e); });
+  window.addEventListener('mousemove', (e) => { if (draggingExp) updateExp(e); });
+  window.addEventListener('mouseup', () => { draggingExp = false; });
+
+  document.getElementById('btnComboTuner').addEventListener('click', () => sendEvent(2, 144, 3, 0, 'TUNER (A+B)'));
+  document.getElementById('btnComboLooper').addEventListener('click', () => sendEvent(2, 145, 3, 0, 'LOOPER (B+C)'));
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') sendEvent(3, 0, 0, 1, 'PARA +1');
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') sendEvent(3, 0, 0, -1, 'PARA -1');
+    else if (e.key === 'Escape') sendEvent(2, 13, 3, 0, 'EXIT');
+    else if (e.key === 'Enter') sendEvent(2, 15, 3, 0, 'PARA CLICK');
+  });
+
+  async function refreshFirmwares() {
+    try {
+      const r = await fetch('/api/firmwares');
+      const data = await r.json();
+      fwSelect.innerHTML = '';
+      for (const f of data.list) {
+        const opt = document.createElement('option');
+        opt.value = f.path;
+        opt.textContent = f.label;
+        if (f.name === data.current) opt.selected = true;
+        fwSelect.appendChild(opt);
+      }
+      fwSubtitle.textContent = `Firmware ativo: ${data.current || 'Nenhum'}`;
+    } catch (_) {}
+  }
+
+  document.getElementById('btnLoadSelected').addEventListener('click', async () => {
+    const p = fwSelect.value;
+    if (!p) return;
+    lastFrameVer = -1;
+    fwSubtitle.textContent = 'Bootando ARM Cortex-M7...';
+    await fetch('/api/load-path', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ path: p })
+    });
+  });
+
+  document.getElementById('fileUpload').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    lastFrameVer = -1;
+    fwSubtitle.textContent = `Carregando ${file.name}...`;
+    const buf = await file.arrayBuffer();
+    await fetch('/api/upload', {
+      method: 'POST',
+      headers: { 'X-Filename': encodeURIComponent(file.name) },
+      body: buf
+    });
+    e.target.value = '';
+  });
+
+  document.getElementById('btnCorruptTest').addEventListener('click', async () => {
+    lastFrameVer = -1;
+    fwSubtitle.textContent = 'Testando firmware corrompido...';
+    await fetch('/api/corrupt-test', { method: 'POST' });
+  });
+
+  // Zero-lag Dirty-Checked Polling (204 No Content = 0 bytes when screen unchanged!)
+  let busy = false;
+  async function pollFrame() {
+    if (busy) return;
+    busy = true;
+    try {
+      const res = await fetch('/api/frame?v=' + lastFrameVer);
+      const ver = Number(res.headers.get('X-Emu-Ver') || -1);
+      const st = res.headers.get('X-Emu-Status') || 'OFF';
+      const pc = res.headers.get('X-Emu-PC') || '0x0';
+      const frames = res.headers.get('X-Emu-Frames') || '0';
+      const fb = res.headers.get('X-Emu-LcdBuf') || '0x0';
+      const fwName = decodeURIComponent(res.headers.get('X-Emu-Fw') || '');
+      const errMsg = decodeURIComponent(res.headers.get('X-Emu-Error') || '');
+      const ledsHex = res.headers.get('X-Emu-Leds') || '';
+      updateHardwareLeds(ledsHex);
+
+      if (res.status === 200) {
+        const buf = new Uint8Array(await res.arrayBuffer());
+        if (buf.length === 480 * 272 * 4) {
+          imgData.data.set(buf);
+          requestAnimationFrame(() => ctx.putImageData(imgData, 0, 0));
+          lastFrameVer = ver;
+        }
+      }
+
+      if (fwName) fwSubtitle.textContent = `Firmware ativo: ${fwName}`;
+      statusDot.className = 'status-dot ' + st;
+      pillStatus.className = 'pill ' + (st === 'RUNNING' ? 'ok' : (st === 'HARDFAULT' ? 'err' : ''));
+      pillStatus.innerHTML = `CPU: <b>${st}</b>`;
+      telPc.textContent = pc;
+      telFb.textContent = fb;
+      telFrames.textContent = frames;
+
+      if (st === 'HARDFAULT') {
+        lcdOverlay.className = 'crash';
+        crashTitle.textContent = '⚠ HARDFAULT / FIRMWARE CORROMPIDO ⚠';
+        crashMsg.textContent = `${errMsg}\nPC=${pc} — NÃO GRAVE NA PEDALEIRA!`;
+      } else if (st === 'BOOTING' && Number(frames) === 0) {
+        lcdOverlay.className = 'booting';
+        crashTitle.textContent = '⚡ SONICAKE MATRIBOX II ⚡';
+        crashMsg.textContent = `Inicializando CPU ARM Nativa x64...\n${fwName || ''}`;
+      } else {
+        lcdOverlay.className = '';
+      }
+    } catch (_) {
+      statusDot.className = 'status-dot HARDFAULT';
+      pillStatus.innerHTML = 'CPU: <b>OFFLINE</b>';
+    } finally {
+      busy = false;
+    }
+  }
+
+  refreshFirmwares();
+  setInterval(pollFrame, 30);
+</script>
+</body>
+</html>

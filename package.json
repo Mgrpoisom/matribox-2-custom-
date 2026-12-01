@@ -5,6 +5,7 @@
   "main": "modules/core/guardrail.js",
   "scripts": {
     "test": "node tools/verify_all.js",
+    "test:rig": "node tools/test_firmware_rig.js",
     "inspect": "node modules/core/htfw_parser.js",
     "guardrail": "node modules/core/guardrail.js",
     "translate": "node modules/translation_ptbr/apply_ptbr.js",

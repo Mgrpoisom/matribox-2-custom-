@@ -20,3 +20,9 @@ firmware/modified/*V4*.bin
 *.bmp
 .DS_Store
 Thumbs.db
+
+# Estado temporário em tempo de execução do emulador
+emulator/user_flash.bin
+emulator/user_globals.bin
+emulator/*.tmp
+**/__pycache__/
