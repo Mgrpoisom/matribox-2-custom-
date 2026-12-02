@@ -5,22 +5,23 @@
 <h1 align="center">UmbraFx — Custom Firmware para Sonicake Matribox II (QME-100)</h1>
 
 <p align="center">
-  <strong>Custom DSP | Modulacao Julianna | Pattern Tremolo (Inspiracao Strymon Mobius) | Traducao PT-BR | Modo Cenas V2 (PRO)</strong><br/>
+  <strong>Custom DSP | Pattern Tremolo (Inspiracao Strymon Mobius) | Traducao PT-BR | Modulacao Julianna &amp; Modo Cenas V2 (UmbraFx PRO)</strong><br/>
   <em>Desenvolvido por <strong>Mgrpoisom</strong> &amp; <strong>CesarMalak</strong></em>
 </p>
 
 ---
 
-## Download Oficial Gratuito — Community Edition (Julianna V2)
+## Download Oficial Gratuito — Community Edition (Pattern Tremolo + PT-BR)
 
 > [!IMPORTANT]
-> **Baixe apenas a versao oficial abaixo.** Ela e a build estavel e validada em hardware fisico que reune todas as melhorias comunitarias em um unico arquivo pronto para gravar pelo aplicativo oficial da Sonicake.
+> **Baixe apenas a versao oficial abaixo.** Ela e a build gratuita estavel e validada em hardware fisico, pronta para gravar pelo aplicativo oficial da Sonicake.
+> A **Modulacao Julianna** e o **Modo Cenas V2** farao parte do lancamento do **UmbraFx PRO**.
 
 | Versao | O que vai incluido | Arquivo Pronto para Gravar (.bin) | Tamanho | Status |
 |---|---|---|---|---|
-| **Community Edition — Julianna V2** *(Oficial)* | **Modulacao Julianna** (Chorus/Vibrato Custom DSP) + **Pattern Tremolo 11 Figuras** *(inspiracao Strymon Mobius)* + **Traducao PT-BR** (105 telas) + **Tap Tempo LED Branco Puro** | [Baixar QME-100_JULIANNA_V2_SOUND_PERFECT.bin](https://raw.githubusercontent.com/Mgrpoisom/matribox-2-custom-/main/firmware/golden/QME-100_JULIANNA_V2_SOUND_PERFECT.bin) | `5.447.156 bytes` | Validada em Hardware |
+| **Community Edition — Pattern Tremolo + PT-BR** *(Oficial)* | **Pattern Tremolo 11 Figuras** *(inspiracao Strymon Mobius)* + **Traducao Nativa PT-BR** (105 telas) + **Tap Tempo LED Branco Puro** | [Baixar QME-100_WHITELED_V1.3.0.bin](https://raw.githubusercontent.com/Mgrpoisom/matribox-2-custom-/main/firmware/modified/QME-100_WHITELED_V1.3.0.bin) | `5.447.156 bytes` | Validada em Hardware |
 
-- **SHA-256:** `41145f783a5529492cfb76f037add5e6197bcf3baa364d4bec592b952b774a0b`
+- **SHA-256:** `45ad81bc32f734cb562a29552ad18236768eb9d83e37fba73a5fb5ec952d0e82`
 - **Base:** Firmware oficial Sonicake Matribox II `V1.3.0`
 
 ---
@@ -29,8 +30,8 @@
 
 | Recurso | Demonstracao | Status |
 |---|---|---|
-| **Pattern Tremolo (11 Figuras — Inspiracao Strymon Mobius)** | **[Assistir demonstracao no YouTube Shorts](https://www.youtube.com/shorts/mKqcDrvPcCY)** | Disponivel agora |
-| **Modulacao Julianna (Chorus / Vibrato Custom DSP)** | *Video demonstrativo em breve* | Em gravacao |
+| **Pattern Tremolo (11 Figuras — Inspiracao Strymon Mobius)** | [Assistir demonstracao no YouTube Shorts](https://www.youtube.com/shorts/mKqcDrvPcCY) | Disponivel agora |
+| **Modulacao Julianna (Chorus / Vibrato Custom DSP — UmbraFx PRO)** | *Video demonstrativo em breve* | Sai junto com o UmbraFx PRO |
 | **Modo Cenas V2 — UmbraFx PRO** | *Video demonstrativo em breve* | Em fase de testes |
 
 ---
@@ -39,8 +40,7 @@
 
 | Melhoria | Descricao |
 |---|---|
-| **Modulacao Julianna (Custom DSP)** | Algoritmo analogico estilo Julianna integrado ao bloco `MOD` com controles de `Depth`, `Rate`, `d-c-v` (Dry / Chorus / Vibrato) e `Sync`, calibrado sem estalos (*anti-pop*). |
-| **Pattern Tremolo (Inspiracao Mobius)** | Com `Sync = On`, as 11 posicoes do knob `Rate` selecionam padroes ritmicos sincronizados ao Tap Tempo (`2-2-4-8`, Pendulo `2-4-8-4`, `6/8` e Atmosfera/Swells). Com `Sync = Off`, controle livre em Hz (`0.1 .. 10.0 Hz`) em Square Pan. |
+| **Pattern Tremolo (Inspiracao Strymon Mobius)** | Com `Sync = On`, as 11 posicoes do knob `Rate` selecionam padroes ritmicos sincronizados ao Tap Tempo (`2-2-4-8`, Pendulo `2-4-8-4`, `6/8` e Atmosfera/Swells). Com `Sync = Off`, controle livre em Hz (`0.1 .. 10.0 Hz`) em Square Pan. |
 | **Traducao Nativa PT-BR** | Traducao completa de 105 telas, menus, parametros e alertas para Portugues do Brasil, com seletor **Portugues** no menu Global. |
 | **Tap Tempo LED Branco Puro** | Piscada do Tap Tempo alterada de Amarelo para Branco Puro (`0x07`, R+G+B) para maior visibilidade no palco. |
 
@@ -49,7 +49,7 @@
 ### Como Gravar na Pedaleira (Guia Rapido)
 
 1. **Faca backup dos seus presets** pelo software oficial da Sonicake antes de atualizar.
-2. Baixe o arquivo **`QME-100_JULIANNA_V2_SOUND_PERFECT.bin`** na tabela acima e confira se tem exatamente **`5.447.156 bytes`**.
+2. Baixe o arquivo **`QME-100_WHITELED_V1.3.0.bin`** na tabela acima e confira se tem exatamente **`5.447.156 bytes`**.
 3. Conecte a Matribox II via USB em modo de atualizacao de firmware e selecione o `.bin` baixado.
 4. Aguarde a conclusao sem desconectar o cabo USB.
 
@@ -57,16 +57,17 @@ Consulte tambem [`docs/SAFETY_GUIDE.md`](docs/SAFETY_GUIDE.md) e [`RELEASES.md`]
 
 ---
 
-## Em Desenvolvimento / Fase de Testes — UmbraFx PRO (Scene Mode V2 + Dark Studio UI)
+## Em Desenvolvimento / Fase de Testes — UmbraFx PRO (Scene Mode V2 + Julianna + Dark Studio UI)
 
 > [!NOTE]
 > **Esta edicao encontra-se em desenvolvimento e fase de testes (versao PRO / acesso antecipado).**
-> Os binarios do **Modo Cenas** e da linha **UmbraFx PRO** **nao estao disponiveis para download publico** neste repositorio.
+> Os binarios do **UmbraFx PRO** (incluindo o **Modo Cenas V2**, **Dark Studio UI** e a **Modulacao Julianna**) **nao estao disponiveis para download publico** neste repositorio.
 
-### O que esta sendo desenvolvido no UmbraFx PRO (Scene Mode V2)
+### O que vai sair no UmbraFx PRO
 
 | Recurso | Detalhes Tecnicos | Status |
 |---|---|---|
+| **Modulacao Julianna (Chorus / Vibrato Custom DSP)** | Algoritmo de modulacao analogica boutique inspirado no Walrus Audio Julianna integrado ao bloco `MOD`, com controles de `Depth`, `Rate`, `d-c-v` (Dry / Chorus / Vibrato), `Sync`, `Lag` e formas de onda LFO (*Sine*, *Triangle* e *Random Drift*). | Sai junto com o UmbraFx PRO |
 | **Modo Cenas Completo (6 Cenas A-F por Preset)** | Novo modo em `Global -> Footswitch`: `Preset Mode \| Stomp Mode \| Scene Mode`. Os 3 footswitches controlam todas as 6 cenas com Click (`A / B / C`) + Hold (`D / E / F`), atribuicao customizavel, LEDs RGB dedicados (Ciano para Click / Branco para Hold) e combo `B+C` para Tap Tempo. | Em testes |
 | **Spillover Real com Motor `Smart Diff`** | Ao trocar de cena dentro do mesmo preset, o motor compara bloco por bloco em RAM e atualiza apenas os knobs e `ON/OFF` que mudaram — preservando a cauda de Delay e Reverb sem cortes (*zero audio gap*). | Em testes |
 | **Modelos e Modulacoes Independentes por Cena** | Permite salvar modelos diferentes no mesmo bloco em cenas distintas do mesmo preset (ex.: Cena A = Chorus, Cena B = Julianna, Cena C = Tremolo), mantendo os demais blocos intactos. Banco dedicado de `4 KB` por preset na NOR Flash fisica de 8 MB (`198 presets x 4 KB`), sem interferir nos presets originais nem nos IRs. | Em testes |
@@ -90,12 +91,11 @@ Consulte tambem [`docs/SAFETY_GUIDE.md`](docs/SAFETY_GUIDE.md) e [`RELEASES.md`]
 
 ---
 
-## O Que Esta Por Vir no UmbraFx PRO (Proximos Algoritmos DSP & Efeitos Boutique)
+## O Que Esta Por Vir no UmbraFx PRO (Proximos Algoritmos DSP & Melhorias)
 
-| Linha de Efeitos | Algoritmos e Melhorias Planejadas |
+| Linha de Efeitos / Melhorias | Detalhes Planejados |
 |---|---|
 | **Delays Estilo Strymon TimeLine** | **dTape** (saturacao de fita, *wow & flutter*), **Ice / Shimmer Pitch Delay** (`+1 Oct` / `+5th`), **Dual Delay Estereo Independente**, **Pattern / Multi-Tap Delay**, **Ducking Delay**, **Filter / Lo-Fi Delay** e **Swell Delay**. |
-| **Evolucao do Julianna V3** | Controle dedicado de **`Lag`**, formas de onda LFO selecionaveis (*Sine*, *Triangle* e ***Random Drift*** organico) e profundidade estereo expandida. |
 | **Melhoria no POG (Octaver Polifonico)** | Tracking polifonico mais rapido e limpo em acordes complexos, reducao de artefatos nas oitavas `-1 Oct`, `+1 Oct` e `+2 Oct`, alem de **filtro LP/HP dedicado** para timbres de orgao e ambient. |
 | **Reverbs Ambient (Estilo BigSky) & Expansoes** | **Cloud / Bloom / Shimmer Reverb** com **Freeze / Infinite Hold**, **Stereolizer (Efeito Haas Estereo)**, **Dual Modulation** e expansao **`EXP 2` Dual Footswitch**. |
 | **Correcao MIDI para M-VAVE Chocolate (Modo Preset)** | Solucao definitiva para o bug classico do **M-VAVE Chocolate / Chocolate Plus** com a Matribox II no Modo Preset (onde o controlador nao sabe se o efeito esta ligado ou desligado e exige **apertar duas vezes** para ativar ou desativar): suporte a **MIDI Toggle real no 1o clique**, respondendo instantaneamente ao estado real de cada bloco. |

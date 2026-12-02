@@ -21,11 +21,11 @@ docs/TOOLS.md
 # Firmwares privados, originais, extraídos e em teste
 firmware/original/
 firmware/extracted/
-firmware/modified/
+firmware/golden/
+firmware/modified/*
 
-# Permitir APENAS o firmware comunitário oficial validado (Julianna V2)
-!firmware/golden/
-!firmware/golden/QME-100_JULIANNA_V2_SOUND_PERFECT.bin
+# Permitir APENAS o firmware comunitário gratuito oficial (Pattern Tremolo + PT-BR + WhiteLED)
+!firmware/modified/QME-100_WHITELED_V1.3.0.bin
 
 # Logs e arquivos temporários do sistema
 *.log
