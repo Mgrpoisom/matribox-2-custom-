@@ -78,6 +78,9 @@ Consulte tambem [`docs/SAFETY_GUIDE.md`](docs/SAFETY_GUIDE.md) e [`RELEASES.md`]
 ### Previas Reais do UmbraFx PRO
 
 <p align="center">
+  <img src="docs/previews/00_matribox_umbrafx_showcase.jpg" width="96%" alt="Sonicake Matribox II rodando UmbraFx PRO — Modo Cenas 6 Cards + LED Ciano" />
+</p>
+<p align="center">
   <img src="docs/previews/01_umbrafx_boot.png" width="48%" alt="UmbraFx Custom DSP Boot Intro" />
   <img src="docs/previews/02_scene_mode_main.png" width="48%" alt="Scene Mode Main Screen - 6 Quad Cortex Cards" />
 </p>
