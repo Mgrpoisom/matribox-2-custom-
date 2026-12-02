@@ -57,11 +57,14 @@ Consulte tambem [`docs/SAFETY_GUIDE.md`](docs/SAFETY_GUIDE.md) e [`RELEASES.md`]
 
 ---
 
-## Em Desenvolvimento / Fase de Testes — UmbraFx PRO (Scene Mode V2 + Julianna + Dark Studio UI)
+## UmbraFx PRO — Edicao Comercial (Scene Mode V2 + Julianna + Dark Studio UI)
 
-> [!NOTE]
-> **Esta edicao encontra-se em desenvolvimento e fase de testes (versao PRO / acesso antecipado).**
-> Os binarios do **UmbraFx PRO** (incluindo o **Modo Cenas V2**, **Dark Studio UI** e a **Modulacao Julianna**) **nao estao disponiveis para download publico** neste repositorio.
+> [!IMPORTANT]
+> **O UmbraFx PRO ja esta validado em hardware fisico e disponivel para aquisicao!**
+> Os binarios do **UmbraFx PRO** (incluindo o **Modo Cenas V2 com True Spillover**, **Dark Studio UI** e a **Modulacao Julianna**) nao sao disponibilizados para download publico neste repositorio.
+>
+> **Quer adquirir o UmbraFx PRO ou consultar disponibilidade?**
+> Chame diretamente no **WhatsApp / Telefone:** **[`(11) 96634-6810`](https://wa.me/5511966346810)**
 
 ### O que vai sair no UmbraFx PRO
 
