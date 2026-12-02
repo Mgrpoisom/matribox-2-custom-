@@ -18,7 +18,7 @@
 
 | Versao | O que vai incluido | Arquivo Pronto para Gravar (.bin) | Tamanho | Status |
 |---|---|---|---|---|
-| **Community Edition — Julianna V2** *(Oficial)* | **Modulacao Julianna** (Chorus/Vibrato Custom DSP) + **Pattern Tremolo 11 Figuras** *(inspiracao Strymon Mobius)* + **Traducao PT-BR** (105 telas) + **Stereo VU Duplo L/R** + **Tap Tempo LED Branco Puro** + **Afinador 100% Original** | **[Baixar `QME-100_JULIANNA_V2_SOUND_PERFECT.bin`](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/golden/QME-100_JULIANNA_V2_SOUND_PERFECT.bin)** | `5.447.156 bytes` | Validada em Hardware |
+| **Community Edition — Julianna V2** *(Oficial)* | **Modulacao Julianna** (Chorus/Vibrato Custom DSP) + **Pattern Tremolo 11 Figuras** *(inspiracao Strymon Mobius)* + **Traducao PT-BR** (105 telas) + **Tap Tempo LED Branco Puro** | **[Baixar `QME-100_JULIANNA_V2_SOUND_PERFECT.bin`](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/golden/QME-100_JULIANNA_V2_SOUND_PERFECT.bin)** | `5.447.156 bytes` | Validada em Hardware |
 
 - **SHA-256:** `41145f783a5529492cfb76f037add5e6197bcf3baa364d4bec592b952b774a0b`
 - **Base:** Firmware oficial Sonicake Matribox II `V1.3.0`
@@ -42,9 +42,7 @@
 | **Modulacao Julianna (Custom DSP)** | Algoritmo analogico estilo Julianna integrado ao bloco `MOD` com controles de `Depth`, `Rate`, `d-c-v` (Dry / Chorus / Vibrato) e `Sync`, calibrado sem estalos (*anti-pop*). |
 | **Pattern Tremolo (Inspiracao Mobius)** | Com `Sync = On`, as 11 posicoes do knob `Rate` selecionam padroes ritmicos sincronizados ao Tap Tempo (`2-2-4-8`, Pendulo `2-4-8-4`, `6/8` e Atmosfera/Swells). Com `Sync = Off`, controle livre em Hz (`0.1 .. 10.0 Hz`) em Square Pan. |
 | **Traducao Nativa PT-BR** | Traducao completa de 105 telas, menus, parametros e alertas para Portugues do Brasil, com seletor **Portugues** no menu Global. |
-| **Stereo VU Meter Duplo (L / R)** | Medidor de nivel estereo independente no topo da tela (`OUT L` na barra superior / `OUT R` na barra inferior). |
 | **Tap Tempo LED Branco Puro** | Piscada do Tap Tempo alterada de Amarelo para Branco Puro (`0x07`, R+G+B) para maior visibilidade no palco. |
-| **Afinador Original de Fabrica** | Mantem integralmente a calibracao do afinador original e 100% de compatibilidade com presets, IRs e software USB oficial. |
 
 ---
 
@@ -101,6 +99,7 @@ Consulte tambem [`docs/SAFETY_GUIDE.md`](docs/SAFETY_GUIDE.md) e [`RELEASES.md`]
 | **Melhoria no POG (Octaver Polifonico)** | Tracking polifonico mais rapido e limpo em acordes complexos, reducao de artefatos nas oitavas `-1 Oct`, `+1 Oct` e `+2 Oct`, alem de **filtro LP/HP dedicado** para timbres de orgao e ambient. |
 | **Reverbs Ambient (Estilo BigSky) & Expansoes** | **Cloud / Bloom / Shimmer Reverb** com **Freeze / Infinite Hold**, **Stereolizer (Efeito Haas Estereo)**, **Dual Modulation** e expansao **`EXP 2` Dual Footswitch**. |
 | **Correcao MIDI para M-VAVE Chocolate (Modo Preset)** | Solucao definitiva para o bug classico do **M-VAVE Chocolate / Chocolate Plus** com a Matribox II no Modo Preset (onde o controlador nao sabe se o efeito esta ligado ou desligado e exige **apertar duas vezes** para ativar ou desativar): suporte a **MIDI Toggle real no 1o clique**, respondendo instantaneamente ao estado real de cada bloco. |
+| **Stereo VU Meter Duplo (L / R)** | Medidor de nivel estereo independente no topo da tela (`OUT L` na barra superior / `OUT R` na barra inferior) para monitoramento preciso em linha e palco. |
 
 ---
 

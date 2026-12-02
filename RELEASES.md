@@ -8,11 +8,9 @@
 
 ### O que esta incluido:
 - **Modulacao Julianna (Chorus / Vibrato Custom DSP)** com `Depth`, `Rate`, `d-c-v` e `Sync`
-- **Pattern Tremolo (11 Figuras Ritmicas no `Rate` com `Sync = On`)** + Square Pan
+- **Pattern Tremolo (11 Figuras Ritmicas no `Rate` com `Sync = On`, inspiracao Strymon Mobius)** + Square Pan
 - **Traducao Nativa Completa PT-BR** (105 menus/telas)
-- **Stereo VU Meter Duplo L/R**
 - **Tap Tempo com LED Branco Puro (`0x07`)**
-- **Afinador 100% Original Calibrado de Fabrica**
 
 ---
 
