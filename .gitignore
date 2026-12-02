@@ -1,37 +1,36 @@
 # Dependências
 node_modules/
 
-# Firmware original bruto de fábrica
-firmware/original/*.bin
-firmware/original/*.pkg
-firmware/extracted/
-
-# Permitir apenas os firmwares comunitários oficiais para download direto
-!firmware/modified/*.bin
-!firmware/golden/*.bin
-
-# Versões PRO / Em Teste (UmbraFx Dark Studio & Scene Mode — privado / monetizado)
-firmware/modified/QME-100_DARK_STUDIO_*.bin
-tools/patch_dark_studio_*.py
-tools/patch_scene_mode_*.py
+# Todo código de engenharia reversa, simuladores, emulador e builds PRO/privadas
+tools/
+modules/
+ui_simulator/
 emulator/
+julianna_lab/
+abrir_simulador.bat
 abrir_emulador_real.bat
+package.json
+package-lock.json
+ROADMAP.md
 UMBRAFX_ROADMAP.md
+QME-100_FW_USB_V1.3.0.bin
+docs/ARCHITECTURE.md
+docs/GHIDRA_SETUP.md
+docs/TOOLS.md
 
-# Arquivos temporários de teste
-temp_*.bin
-firmware/modified/*V3*.bin
-firmware/modified/*V4*.bin
+# Firmwares privados, originais, extraídos e em teste
+firmware/original/
+firmware/extracted/
+firmware/modified/
+
+# Permitir APENAS o firmware comunitário oficial validado (Julianna V2)
+!firmware/golden/
+!firmware/golden/QME-100_JULIANNA_V2_SOUND_PERFECT.bin
 
 # Logs e arquivos temporários do sistema
 *.log
 *.bmp
+*.tmp
 .DS_Store
 Thumbs.db
-
-# Estado temporário em tempo de execução do emulador
-emulator/user_flash.bin
-emulator/user_globals.bin
-emulator/user_scenes_v2.bin
-emulator/*.tmp
 **/__pycache__/
