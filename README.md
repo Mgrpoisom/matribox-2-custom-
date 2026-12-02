@@ -1,85 +1,106 @@
-# 🎸 Matribox II Custom Firmware & Modding Toolkit (QME-100)
+# 🎸 Matribox II Custom Firmware — UmbraFx Project (QME-100)
 
-> Projeto de engenharia reversa, customização de firmware e expansão de recursos para a pedaleira **Sonicake Matribox II**.
+> Projeto independente de engenharia reversa, customização de DSP e expansão de recursos para a pedaleira **Sonicake Matribox II (QME-100)**.
 
----
-
-## 👥 Autores & Mantenedores
-* **Mgrpoisom**
-* **CesarMalak**
+**Autores & Mantenedores:** **Mgrpoisom** & **CesarMalak**
 
 ---
 
-## 📦 Downloads Diretos de Firmware (.bin Pronto para Gravar)
+## 📥 Download Oficial Gratuito (Community Edition — Estável)
 
-> [!TIP]
-> **Mais recente (`28/11/2026 17:15`):** **[`QME-100_FW_STEREO_VU_BETA.bin`](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_FW_STEREO_VU_BETA.bin)** e **[`QME-100_WHITELED_V1.3.0.bin`](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_WHITELED_V1.3.0.bin)** — reúnem **Stereo VU Duplo L/R (Opção 2) + Tap Tempo LED Branco Puro + 11 Figuras Pattern Tremolo + PT-BR + Afinador Calibrado de Fábrica**.
+> [!IMPORTANT]
+> **Baixe apenas a versão oficial abaixo!** Ela é a build **estável e validada em hardware físico** que reúne **todas as melhorias comunitárias** em um único arquivo pronto para gravar pelo aplicativo oficial da Sonicake.
 
-👉 **[Ver Central Completa de Downloads, Datas & SHA-256 (RELEASES.md)](RELEASES.md)**
+| Versão | Arquivo Pronto para Gravar (.bin) | Tamanho | Status |
+|---|---|---|---|
+| **Community Edition — Julianna V2** *(Recomendada)* | 👉 **[📥 Baixar `QME-100_JULIANNA_V2_SOUND_PERFECT.bin`](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/golden/QME-100_JULIANNA_V2_SOUND_PERFECT.bin)** | `5.447.156 bytes` | ✅ Validada em Hardware |
 
-| Data / Hora (BRT) | Versão | Modificações Incluídas | Status | Download Direto (.bin) |
-|---|---|---|---|---|
-| **28/11/2026 17:15** | **v1.3.0-STEREO-VU-v2.0** *(Mais recente)* | **OPÇÃO 2 ESTÉREO:** **Stereo VU L/R Duplo (OUT L topo / OUT R base)** + **Tap Tempo LED Branco Puro** + **11 Figuras Pattern Tremolo** + PT-BR + **Afinador 100% Original** | ✅ Aprovado Guardrail & Suíte | [📥 **Baixar QME-100_FW_STEREO_VU_BETA.bin**](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_FW_STEREO_VU_BETA.bin) <br> [📥 **Baixar QME-100_WHITELED_V1.3.0.bin**](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_WHITELED_V1.3.0.bin) |
-| **28/11/2026 16:01** | **v1.3.0-WHITELED-v1.4** | PT-BR + Pattern Tremolo 11 Figuras + Tap Tempo LED Branco Puro | ✅ Validado em Hardware | [📥 Baixar QME-100_WHITELED_V1.3.0.bin](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_WHITELED_V1.3.0.bin) |
-| **27/11/2026 18:07** | **v1.3.0-TREM-v1.3** | PT-BR + **Pattern Tremolo 11 Figuras no `Rate`** (`2-2-4-8`, Pêndulo `2-4-8-4`, `6/8` e Atmosfera) + Square Pan + Stereo VU DSP *(LED Tap Amarelo original)* | ✅ Validado em Hardware | [📥 **Baixar QME-100_PATTERN_TREM_V1.3.0.bin**](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_PATTERN_TREM_V1.3.0.bin) |
-| **27/11/2026 18:07** | **v1.3.0-STEREO-VU-BETA** | Mesma base cumulativa (`Stereo VU DSP` + `Pattern Tremolo 11 Figuras` + PT-BR) | ✅ Aprovado Guardrail | [📥 **Baixar QME-100_FW_STEREO_VU_BETA.bin**](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_FW_STEREO_VU_BETA.bin) |
-| **27/11/2026 02:14** | **v1.3.0-PTBR-v1.1** | Tradução nativa completa de 105 termos + Seletor **Português** *(Base pura)* | ✅ Validado em Hardware | [📥 **Baixar QME-100_PTBR_V1.3.0.bin**](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/modified/QME-100_PTBR_V1.3.0.bin) |
-| *Em planejamento* | **v1.3.0-STEREO-v1.5**| Recursos anteriores + **Stereolizer (Haas Effect)** | ⏳ Em planejamento | *Em breve* |
-| *Em planejamento* | **v1.3.0-DUALMOD-v1.6**| Recursos anteriores + **Duas Modulações Simultâneas** | ⏳ Em planejamento | *Em breve* |
-| *Em planejamento* | **v1.3.0-AMPERO-v2.0** | Todos os anteriores + **Algoritmos Ampero Stomp 2** + **EXP 2 Dual FS** | ⏳ Em planejamento | *Em breve* |
+- **SHA-256:** `41145f783a5529492cfb76f037add5e6197bcf3baa364d4bec592b952b774a0b`
+- **Base:** Firmware oficial Sonicake Matribox II `V1.3.0`
 
----
+### ✨ Lista Completa de Melhorias Incluídas na Versão Gratuita (`Julianna V2`):
 
-## 🎯 Escopo Completo de Recursos (Features & Specs)
+1. **🌊 Modulação Julianna (Chorus / Vibrato Custom DSP)**
+   - Novo algoritmo de modulação analógica estilo **Julianna** integrado ao bloco `MOD`.
+   - Controles dedicados de **`Depth`**, **`Rate`**, **`d-c-v`** (blend Dry / Chorus / Vibrato) e **`Sync`**, calibrado sem estalos (*anti-pop*) e com sonoridade estéreo rica.
+2. **⚡ Pattern Tremolo — 11 Figuras Rítmicas no `Rate` (Square Pan)**
+   - Com **`Sync = On`**, as **11 posições do knob `Rate`** selecionam padrões rítmicos sincronizados ao Tap Tempo (`2-2-4-8`, Pêndulo `2-4-8-4`, `6/8` em 2 e 4 tempos e Atmosfera/Swells).
+   - Com **`Sync = Off`**, o `Rate` funciona em modo livre contínuo (`0.1 .. 10.0 Hz`) em Square Pan.
+3. **🇧🇷 Tradução Nativa Completa para Português (PT-BR)**
+   - Tradução nativa de **105 telas, menus, parâmetros e alertas** para Português do Brasil, com seletor **Português** no menu Global.
+4. **📊 Stereo VU Meter Duplo (L / R)**
+   - Medidor de nível estéreo independente no topo da tela (**OUT L** na barra superior / **OUT R** na barra inferior).
+5. **💡 Tap Tempo com LED Branco Puro (`White LED Mod`)**
+   - Substituição da piscada do Tap Tempo de Amarelo para **Branco Puro (`0x07`, R+G+B)** para melhor visibilidade no palco.
+6. **🎯 Afinador 100% Original Calibrado de Fábrica**
+   - Mantém integralmente a precisão e o comportamento do afinador de fábrica, bem como 100% de compatibilidade com presets, IRs e software USB oficial.
 
-### 1. 💡 Tap Tempo com LED Branco Puro (White LED Mod — ✅ Validado em Hardware)
-* Mapeado via **Ghidra** no hardware **NXP i.MX RT**: controle serial em `0x20258C00` (`FUN_00010f2c` / `FUN_800056de`), substituindo a cor da piscada do Tap Tempo (`0x31ADC9`) de **Amarelo (`0x03`, R+G)** para **Branco Puro (`0x07`, R+G+B)**.
+### 🛠️ Como Gravar na Pedaleira (Guia Rápido)
+1. **Faça backup dos seus presets** pelo software oficial da Sonicake antes de atualizar.
+2. Baixe o arquivo **`QME-100_JULIANNA_V2_SOUND_PERFECT.bin`** no link acima e confira se tem exatamente **`5.447.156 bytes`**.
+3. Conecte a Matribox II via USB em modo de atualização de firmware e selecione o `.bin` baixado.
+4. Aguarde a conclusão sem desconectar o cabo USB.
 
-### 2. 🌊 Pattern Tremolo 11 Figuras no `Rate` (Square Pan — ✅ Validado em Hardware)
-* Com **`Sync = On`**, as **11 posições do knob `Rate`** selecionam padrões rítmicos sincronizados ao Tap Tempo (`2-2-4-8`, Pêndulo `2-4-8-4`, `6/8` em 2 e 4 tempos, e Atmosfera/Swells).
-* Com **`Sync = Off`**, o knob `Rate` mantém o controle livre manual em Hz (`0.1 .. 10.0 Hz`) em Square Pan.
-
-### 3. 🎛️ Modo Cenas (Scenes / Snapshots)
-* Troca instantânea de estados de múltiplos blocos e parâmetros dentro do mesmo preset **sem corte de áudio (*audio gap*) ou latência**.
-
-### 4. 🎧 Stereolizer Integrado (Efeito Haas / Micro-Atraso)
-* Módulo estéreo com micro-atraso configurável no canal Direito (R) para imagem estéreo aberta.
-
-### 5. 🔀 Duas Modulações Simultâneas (Dual Modulation)
-* Destravamento da matriz do DSP para permitir **dois blocos de modulação ao mesmo tempo** na cadeia.
-
-### 6. 📦 Portabilidade de Algoritmos da Ampero Stomp 2
-* Importação e injeção de tabelas de efeitos no ecossistema **Hotone/Sonicake**.
-
-### 7. 🦶 Suporte a Dual Footswitch na EXP 2 (CTRL 4 & CTRL 5)
-* Expansão da entrada `EXP 2 / Footswitch` para acionar controles adicionais em modo Stomp.
-
-### 8. 🇧🇷 Tradução Nativa para PT-BR (✅ Validado em Hardware)
-* Tradução completa de todos os 105 menus, alertas e telas para Português do Brasil com alinhamento de memória e *Null-Padding*.
-
-### 9. 🛡️ Guardrails Anti-Brick & Suíte Única (`npm test`)
-* Validação automática via [`tools/verify_all.js`](tools/verify_all.js) e [`tools/guardrail.js`](tools/guardrail.js): tamanho exato (`5.447.156 bytes`), alinhamento das 4 partições `HTFW`, integridade PT-BR, desmontagem **Capstone** Thumb-2 e simulação das 11 figuras rítmicas.
+*(Para versões legadas anteriores, consulte [`RELEASES.md`](RELEASES.md).)*
 
 ---
 
-## 📁 Estrutura Modular
+## 🔒 Em Desenvolvimento / Testes Internos — **UmbraFx PRO (Modo Cenas + Dark Studio UI)**
 
-```
+> [!NOTE]
+> **Esta edição encontra-se em desenvolvimento e testes fechados (versão PRO / acesso antecipado).**
+> Os binários e scripts do **Modo Cenas** e da interface **Dark Studio PRO** **não estão disponíveis para download público** neste repositório. Abaixo estão as prévias reais das funcionalidades em construção.
+
+### 🚀 O que está sendo desenvolvido no **UmbraFx PRO (`Scene Mode V2`)**:
+
+- **🎛️ Modo Cenas Completo (6 Cenas `A, B, C, D, E, F` por Preset)**
+  - Novo modo selecionável em `Global → Footswitch`: **`Preset Mode | Stomp Mode | Scene Mode`**.
+  - **3 Footswitches controlam todas as 6 cenas** com Click (`A / B / C`) + Hold (`D / E / F`), além de atribuição customizável por footswitch e **LEDs RGB dedicados** (Ciano para Click / Branco para Hold).
+  - Combo `B+C` para Tap Tempo com LED pulsante integrado.
+- **🌊 Spillover Real com Motor `Smart Diff`**
+  - Ao trocar de cena dentro do mesmo preset, o motor compara bloco por bloco em RAM e atualiza **apenas** os knobs e `ON/OFF` que mudaram — preservando a **cauda de Delay e Reverb sem cortes** (*zero audio gap*).
+- **🔀 Modelos de Efeito e Modulações Independentes por Cena**
+  - Permite salvar **modelos diferentes** no mesmo bloco em cenas distintas do mesmo preset (ex.: **Cena A = Chorus**, **Cena B = Julianna**, **Cena C = Tremolo**), mantendo os demais blocos intactos.
+  - Banco dedicado de **4 KB por preset** dentro da NOR Flash física de 8 MB (`198 presets × 4 KB`), sem interferir nos presets originais nem nos IRs do usuário.
+- **🎨 Nova Interface `Dark Studio PRO` (Inspirada na Quad Cortex)**
+  - Tela principal em modo Cenas com **6 cards gigantes (`3×2`)**, marca d'água HD nativa de **76px (`A–F`)**, barra superior compacta em 1 linha (`01A + Nome + EXP + DRUM + VOL + LED BPM pulsante`).
+  - Tela de cadeia com badge ciano sempre visível **`[ A..F ]`** + **Knob 3 (`Scene`)** para editar cenas diretamente.
+  - Tela **`GRAVAR`** redesenhada em **árvore de pastas** na coluna esquerda (**Preset + Subpastas `A..F`**) mantendo o teclado original da Matribox II e os Knobs `Letra / ◄ Cursor ► / Lixeira`.
+  - Menu **`Ajuste do Preset`** adaptado automaticamente no Scene Mode (ocultando `Ajuste CTRL` quando os footswitches estão em modo Cenas).
+  - **Intro de boot animada `MATRIBOX II → UmbraFx / CUSTOM DSP`**.
+
+### 📸 Prévias Reais do **UmbraFx PRO (Em Testes)**:
+
+<p align="center">
+  <img src="docs/previews/01_umbrafx_boot.png" width="48%" alt="UmbraFx Custom DSP Boot Intro" />
+  <img src="docs/previews/02_scene_mode_main.png" width="48%" alt="Scene Mode Main Screen - 6 Quad Cortex Cards" />
+</p>
+<p align="center">
+  <img src="docs/previews/03_chain_screen_scene.png" width="48%" alt="Chain Screen with Scene Badge & Knob 3" />
+  <img src="docs/previews/04_save_folder_tree.png" width="48%" alt="Save Screen Folder-Tree Preset + Scenes A-F" />
+</p>
+<p align="center">
+  <img src="docs/previews/05_preset_settings_scene.png" width="48%" alt="Ajuste do Preset clean in Scene Mode" />
+</p>
+
+---
+
+## 📁 Estrutura Pública do Repositório
+
+```text
 matribox 2 custom/
-├── modules/               # Módulos base (guardrail, tradução PT-BR, inspetores)
-├── tools/                 # Builders (build_11_patterns.js, build_whiteled.js), prepare_ghidra.js e suíte verify_all.js
 ├── firmware/
-│   ├── original/          # Firmware oficial de fábrica (QME-100 V1.3.0)
-│   ├── extracted/         # Segmentos extraídos para análise (ITCM, SDRAM, Partições)
-│   └── modified/          # Firmwares compilados e aprovados pelos guardrails
-├── ui_simulator/          # Simulador visual HTML com 192 bitmaps extraídos da UI
-├── docs/                  # ARCHITECTURE.md, SAFETY_GUIDE.md, GHIDRA_SETUP.md, TOOLS.md
-├── RELEASES.md            # Histórico de versões, datas, SHA-256 e links de download
-├── package.json           # Scripts de automação npm (npm test, etc.)
+│   ├── golden/            # Build comunitária oficial recomendada (QME-100_JULIANNA_V2_SOUND_PERFECT.bin)
+│   └── modified/          # Builds comunitárias legadas (WhiteLED, Pattern Tremolo, PT-BR)
+├── docs/
+│   └── previews/          # Prévias visuais do UmbraFx PRO (Scene Mode + Dark Studio UI)
+├── modules/               # Módulos base (guardrail, tradução PT-BR, inspetores)
+├── tools/                 # Ferramentas comunitárias de análise e guardrail
+├── RELEASES.md            # Histórico de versões comunitárias e checksums
 └── README.md              # Documentação principal
 ```
 
 ---
 
-## ⚠️ Disclaimer
-Projeto independente de pesquisa e engenharia reversa comunitária por Mgrpoisom & CesarMalak. Não afiliado à Sonicake, Hotone ou Valeton.
+## ⚠️ Aviso Legal (Disclaimer)
+Projeto independente de pesquisa, engenharia reversa e customização por **Mgrpoisom** & **CesarMalak**. Não afiliado à Sonicake, Hotone ou Valeton. Use por sua conta e risco e sempre mantenha backup dos seus presets.

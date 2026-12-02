@@ -6,9 +6,17 @@ firmware/original/*.bin
 firmware/original/*.pkg
 firmware/extracted/
 
-# Permitir os firmwares modificados oficiais para download direto
+# Permitir apenas os firmwares comunitários oficiais para download direto
 !firmware/modified/*.bin
 !firmware/golden/*.bin
+
+# Versões PRO / Em Teste (UmbraFx Dark Studio & Scene Mode — privado / monetizado)
+firmware/modified/QME-100_DARK_STUDIO_*.bin
+tools/patch_dark_studio_*.py
+tools/patch_scene_mode_*.py
+emulator/
+abrir_emulador_real.bat
+UMBRAFX_ROADMAP.md
 
 # Arquivos temporários de teste
 temp_*.bin
