@@ -64,7 +64,8 @@ Consulte tambem [`docs/SAFETY_GUIDE.md`](docs/SAFETY_GUIDE.md) e [`RELEASES.md`]
 > Os binarios do **UmbraFx PRO** (incluindo o **Modo Cenas V2 com True Spillover**, **Dark Studio UI** e a **Modulacao Julianna**) nao sao disponibilizados para download publico neste repositorio.
 >
 > **Quer adquirir o UmbraFx PRO ou consultar disponibilidade?**
-> Chame diretamente no **WhatsApp / Telefone:** **[`(11) 96634-6810`](https://wa.me/5511966346810)**
+> - **WhatsApp / Telefone:** **[`(11) 96634-6810`](https://wa.me/5511966346810)**
+> - **Instagram:** **[@cesar_malak](https://www.instagram.com/cesar_malak/)**
 
 ### O que vai sair no UmbraFx PRO
 
