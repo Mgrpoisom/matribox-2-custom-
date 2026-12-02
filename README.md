@@ -100,6 +100,7 @@ Consulte tambem [`docs/SAFETY_GUIDE.md`](docs/SAFETY_GUIDE.md) e [`RELEASES.md`]
 | **Evolucao do Julianna V3** | Controle dedicado de **`Lag`**, formas de onda LFO selecionaveis (*Sine*, *Triangle* e ***Random Drift*** organico) e profundidade estereo expandida. |
 | **Melhoria no POG (Octaver Polifonico)** | Tracking polifonico mais rapido e limpo em acordes complexos, reducao de artefatos nas oitavas `-1 Oct`, `+1 Oct` e `+2 Oct`, alem de **filtro LP/HP dedicado** para timbres de orgao e ambient. |
 | **Reverbs Ambient (Estilo BigSky) & Expansoes** | **Cloud / Bloom / Shimmer Reverb** com **Freeze / Infinite Hold**, **Stereolizer (Efeito Haas Estereo)**, **Dual Modulation** e expansao **`EXP 2` Dual Footswitch**. |
+| **Correcao MIDI para M-VAVE Chocolate (Modo Preset)** | Solucao definitiva para o bug classico do **M-VAVE Chocolate / Chocolate Plus** com a Matribox II no Modo Preset (onde o controlador nao sabe se o efeito esta ligado ou desligado e exige **apertar duas vezes** para ativar ou desativar): suporte a **MIDI Toggle real no 1o clique**, respondendo instantaneamente ao estado real de cada bloco. |
 
 ---
 
