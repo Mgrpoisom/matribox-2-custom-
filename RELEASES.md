@@ -4,7 +4,7 @@
 
 | Data | Versao | Arquivo (.bin) | Tamanho | SHA-256 |
 |---|---|---|---|---|
-| **01/12/2026** | **Community Edition — Julianna V2** | **[Baixar `QME-100_JULIANNA_V2_SOUND_PERFECT.bin`](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/golden/QME-100_JULIANNA_V2_SOUND_PERFECT.bin)** | `5.447.156 bytes` | `41145f783a5529492cfb76f037add5e6197bcf3baa364d4bec592b952b774a0b` |
+| **01/12/2026** | **Community Edition — Julianna V2** | [Baixar QME-100_JULIANNA_V2_SOUND_PERFECT.bin](https://raw.githubusercontent.com/Mgrpoisom/matribox-2-custom-/main/firmware/golden/QME-100_JULIANNA_V2_SOUND_PERFECT.bin) | `5.447.156 bytes` | `41145f783a5529492cfb76f037add5e6197bcf3baa364d4bec592b952b774a0b` |
 
 ### O que esta incluido:
 - **Modulacao Julianna (Chorus / Vibrato Custom DSP)** com `Depth`, `Rate`, `d-c-v` e `Sync`

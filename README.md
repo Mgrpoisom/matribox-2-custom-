@@ -18,7 +18,7 @@
 
 | Versao | O que vai incluido | Arquivo Pronto para Gravar (.bin) | Tamanho | Status |
 |---|---|---|---|---|
-| **Community Edition — Julianna V2** *(Oficial)* | **Modulacao Julianna** (Chorus/Vibrato Custom DSP) + **Pattern Tremolo 11 Figuras** *(inspiracao Strymon Mobius)* + **Traducao PT-BR** (105 telas) + **Tap Tempo LED Branco Puro** | **[Baixar `QME-100_JULIANNA_V2_SOUND_PERFECT.bin`](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/golden/QME-100_JULIANNA_V2_SOUND_PERFECT.bin)** | `5.447.156 bytes` | Validada em Hardware |
+| **Community Edition — Julianna V2** *(Oficial)* | **Modulacao Julianna** (Chorus/Vibrato Custom DSP) + **Pattern Tremolo 11 Figuras** *(inspiracao Strymon Mobius)* + **Traducao PT-BR** (105 telas) + **Tap Tempo LED Branco Puro** | [Baixar QME-100_JULIANNA_V2_SOUND_PERFECT.bin](https://raw.githubusercontent.com/Mgrpoisom/matribox-2-custom-/main/firmware/golden/QME-100_JULIANNA_V2_SOUND_PERFECT.bin) | `5.447.156 bytes` | Validada em Hardware |
 
 - **SHA-256:** `41145f783a5529492cfb76f037add5e6197bcf3baa364d4bec592b952b774a0b`
 - **Base:** Firmware oficial Sonicake Matribox II `V1.3.0`
