@@ -5,7 +5,7 @@
 <h1 align="center">UmbraFx — Custom Firmware para Sonicake Matribox II (QME-100)</h1>
 
 <p align="center">
-  <strong>Custom DSP | Pattern Tremolo (Inspiracao Strymon Mobius) | Traducao PT-BR | Modulacao Julianna &amp; Modo Cenas V2 (UmbraFx PRO)</strong><br/>
+  <strong>Custom DSP | Pattern Tremolo (Inspiracao Strymon Mobius) | Traducao PT-BR | Modulacao Julianna &amp; Modo Cenas V2 (UmbraFx)</strong><br/>
   <em>Desenvolvido por <strong>Mgrpoisom</strong> &amp; <strong>CesarMalak</strong></em>
 </p>
 
@@ -15,7 +15,7 @@
 
 > [!IMPORTANT]
 > **Baixe apenas a versao oficial abaixo.** Ela e a build gratuita estavel e validada em hardware fisico, pronta para gravar pelo aplicativo oficial da Sonicake.
-> A **Modulacao Julianna** e o **Modo Cenas V2** farao parte do lancamento do **UmbraFx PRO**.
+> A versao completa **UmbraFx** (com **Modulacao Julianna**, **Modo Cenas V2 com True Spillover** e **Dark Studio UI**) **ja esta pronta e disponivel agora** — veja os detalhes na secao abaixo.
 
 | Versao | O que vai incluido | Arquivo Pronto para Gravar (.bin) | Tamanho | Status |
 |---|---|---|---|---|
@@ -31,8 +31,8 @@
 | Recurso | Demonstracao | Status |
 |---|---|---|
 | **Pattern Tremolo (11 Figuras — Inspiracao Strymon Mobius)** | [Assistir demonstracao no YouTube Shorts](https://www.youtube.com/shorts/mKqcDrvPcCY) | Disponivel agora |
-| **Modulacao Julianna (Chorus / Vibrato Custom DSP — UmbraFx PRO)** | *Video demonstrativo em breve* | Sai junto com o UmbraFx PRO |
-| **Modo Cenas V2 — UmbraFx PRO** | *Video demonstrativo em breve* | Em fase de testes |
+| **Modulacao Julianna (Chorus / Vibrato Custom DSP — UmbraFx)** | *Video demonstrativo em breve* | Disponivel agora (UmbraFx) |
+| **Modo Cenas V2 — UmbraFx** | *Video demonstrativo em breve* | Disponivel agora (UmbraFx) |
 
 ---
 
@@ -57,29 +57,30 @@ Consulte tambem [`docs/SAFETY_GUIDE.md`](docs/SAFETY_GUIDE.md) e [`RELEASES.md`]
 
 ---
 
-## UmbraFx PRO — Edicao Comercial (Scene Mode V2 + Julianna + Dark Studio UI)
+## UmbraFx — Edicao Completa (Pronto e Disponivel Agora!)
 
 > [!IMPORTANT]
-> **O UmbraFx PRO ja esta validado em hardware fisico e disponivel para aquisicao!**
-> Os binarios do **UmbraFx PRO** (incluindo o **Modo Cenas V2 com True Spillover**, **Dark Studio UI** e a **Modulacao Julianna**) nao sao disponibilizados para download publico neste repositorio.
+> **O UmbraFx ja esta 100% pronto, validado em hardware fisico e disponivel para aquisicao!**
+> Os binarios do **UmbraFx** (incluindo o **Modo Cenas V2 com True Spillover**, **Dark Studio UI**, **Modulacao Julianna**, **Pattern Tremolo**, **IR NAN A2**, **timbre pronto com cenas configuradas** e **acesso ao grupo exclusivo de atualizacoes**) nao sao disponibilizados para download publico neste repositorio.
 >
-> **Quer adquirir o UmbraFx PRO ou consultar disponibilidade?**
-> - **WhatsApp / Telefone:** **[`(11) 96634-6810`](https://wa.me/5511966346810)**
+> **Quer adquirir o UmbraFx?**
+> - **WhatsApp (Brasil e Exterior):** **[`+55 (11) 96634-6810`](https://wa.me/5511966346810)**
 > - **Instagram:** **[@cesar_malak](https://www.instagram.com/cesar_malak/)**
 
-### O que vai sair no UmbraFx PRO
+### O que ja esta pronto e incluido no UmbraFx
 
 | Recurso | Detalhes Tecnicos | Status |
 |---|---|---|
-| **Modulacao Julianna (Chorus / Vibrato Custom DSP)** | Algoritmo de modulacao analogica boutique inspirado no Walrus Audio Julianna integrado ao bloco `MOD`, com controles de `Depth`, `Rate`, `d-c-v` (Dry / Chorus / Vibrato), `Sync`, `Lag` e formas de onda LFO (*Sine*, *Triangle* e *Random Drift*). | Sai junto com o UmbraFx PRO |
+| **Modulacao Julianna (Chorus / Vibrato Custom DSP)** | Algoritmo de modulacao analogica boutique inspirado no Walrus Audio Julianna integrado ao bloco `MOD`, com controles de `Depth`, `Rate`, `d-c-v` (Dry / Chorus / Vibrato), `Sync`, `Lag` e formas de onda LFO (*Sine*, *Triangle* e *Random Drift*). | Validado em Hardware |
 | **Modo Cenas Completo (6 Cenas A-F por Preset)** | Novo modo em `Global -> Footswitch`: `Preset Mode \| Stomp Mode \| Scene Mode`. Os 3 footswitches controlam todas as 6 cenas com Click (`A / B / C`) + Hold rapido de `0,35 s` (`D / E / F`), atribuicao customizavel, LEDs RGB dedicados (Ciano para Click / Branco para Hold) e combo `B+C` para Tap Tempo. | Validado em Hardware |
 | **Spillover Real com Motor `Smart Diff`** | Ao trocar de cena dentro do mesmo preset, o motor compara bloco por bloco em RAM e atualiza apenas os knobs e `ON/OFF` que mudaram — preservando a cauda de Delay e Reverb sem cortes (*zero audio gap*), com rampa suave (*Smooth Scene Morph ~150 ms*) no Volume e Mix. | Validado em Hardware |
 | **Modelos e Modulacoes Independentes por Cena** | Permite salvar modelos diferentes no mesmo bloco em cenas distintas do mesmo preset (ex.: Cena A = Chorus, Cena B = Julianna, Cena C = Tremolo), mantendo os demais blocos intactos. Banco dedicado de `4 KB` por preset na NOR Flash fisica de 8 MB (`198 presets x 4 KB`), sem interferir nos presets originais nem nos IRs. | Validado em Hardware |
-| **Nova Interface `Dark Studio PRO`** | Tela principal com 6 cards gigantes (`3x2`), marca d'agua HD nativa de 76px (`A-F`), barra superior compacta em 1 linha (`01A + Nome + EXP + DRUM + VOL + LED BPM pulsante`), badge `[A..F]` + Knob 3 `Scene` na cadeia, tela `GRAVAR` em arvore de pastas (Preset + Subpastas `A..F`) com teclado original, `Ajuste do Preset` sem `Ajuste CTRL` no Scene Mode e intro animada `MATRIBOX II -> UmbraFx / CUSTOM DSP`. | Validado em Hardware |
+| **Nova Interface `Dark Studio`** | Tela principal com 6 cards gigantes (`3x2`), marca d'agua HD nativa de 76px (`A-F`), barra superior compacta em 1 linha (`01A + Nome + EXP + DRUM + VOL + LED BPM pulsante`), badge `[A..F]` + Knob 3 `Scene` na cadeia, tela `GRAVAR` em arvore de pastas (Preset + Subpastas `A..F`) com teclado original, `Ajuste do Preset` sem `Ajuste CTRL` no Scene Mode e intro animada `MATRIBOX II -> UmbraFx / CUSTOM DSP`. | Validado em Hardware |
+| **Bonus Incluidos no Pacote** | Acompanha o **IR NAN A2** usado nas demonstracoes, **timbre pronto com cenas configuradas** para sair tocando e **acesso ao grupo exclusivo** para receber atualizacoes e novidades do projeto. | Disponivel agora |
 
 ### Engenharia & Tecnologias Validadas em Hardware Fisico (ARM Cortex-M7 @ 600 MHz)
 
-Todo o motor do **UmbraFx PRO** e desenvolvido em **Assembly ARM Thumb-2 nativo** e validado diretamente na Matribox II fisica — sem emulacao de áudio, sem atraso perceptivel e preservando **100% da fidelidade sonora original**:
+Todo o motor do **UmbraFx** e desenvolvido em **Assembly ARM Thumb-2 nativo** e validado diretamente na Matribox II fisica — sem emulacao de audio, sem atraso perceptivel e preservando **100% da fidelidade sonora original**:
 
 - **Spillover Real por Bloco no Motor DSP:** Sincronizacao seletiva de baixo nivel que copia os novos parametros direto para o buffer vivo do DSP e evita o reset de memoria nos blocos que mantem o mesmo modelo — mantendo as caudas de **Delay e Reverb 100% intactas** mesmo ao trocar de modulacao (*Julianna ⇄ Tremolo ⇄ Phaser*) ou amp entre cenas.
 - **Smooth Scene Morph (~150 ms):** Rampa suave de 5 estagios para **Volume do Preset**, **Mix de Delay** e **Mix de Reverb** na troca de cenas — eliminando degraus bruscos de volume/ambiencia sem causar efeito de *pitch-shift* no *Delay Time*.
@@ -89,10 +90,10 @@ Todo o motor do **UmbraFx PRO** e desenvolvido em **Assembly ARM Thumb-2 nativo*
 
 ---
 
-### Previas Reais do UmbraFx PRO
+### Previas Reais do UmbraFx
 
 <p align="center">
-  <img src="docs/previews/00_matribox_umbrafx_showcase.jpg" width="96%" alt="Sonicake Matribox II rodando UmbraFx PRO — Modo Cenas 6 Cards + LED Ciano" />
+  <img src="docs/previews/00_matribox_umbrafx_showcase.jpg" width="96%" alt="Sonicake Matribox II rodando UmbraFx — Modo Cenas 6 Cards + LED Ciano" />
 </p>
 <p align="center">
   <img src="docs/previews/01_umbrafx_boot.png" width="48%" alt="UmbraFx Custom DSP Boot Intro" />
@@ -108,7 +109,7 @@ Todo o motor do **UmbraFx PRO** e desenvolvido em **Assembly ARM Thumb-2 nativo*
 
 ---
 
-## O Que Esta Por Vir no UmbraFx PRO (Proximos Algoritmos DSP & Melhorias)
+## Proximas Atualizacoes do UmbraFx (Roadmap de Novos Algoritmos DSP)
 
 | Linha de Efeitos / Melhorias | Detalhes Planejados |
 |---|---|
