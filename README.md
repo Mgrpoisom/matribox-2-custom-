@@ -2,68 +2,97 @@
   <img src="docs/previews/01_umbrafx_boot.png" width="760" alt="UmbraFx — Custom DSP Firmware para Sonicake Matribox II" />
 </p>
 
-<h1 align="center">🎸 UmbraFx — Custom Firmware para Sonicake Matribox II (QME-100)</h1>
+<h1 align="center">UmbraFx — Custom Firmware para Sonicake Matribox II (QME-100)</h1>
 
 <p align="center">
-  <strong>Custom DSP • Modulação Julianna • Pattern Tremolo 11 Figuras • Tradução PT-BR • Modo Cenas V2 (PRO)</strong><br/>
-  <em>Desenvolvido por <strong>Mgrpoisom</strong> & <strong>CesarMalak</strong></em>
+  <strong>Custom DSP | Modulacao Julianna | Pattern Tremolo 11 Figuras | Traducao PT-BR | Modo Cenas V2 (PRO)</strong><br/>
+  <em>Desenvolvido por <strong>Mgrpoisom</strong> &amp; <strong>CesarMalak</strong></em>
 </p>
 
 ---
 
-## 📥 Download Oficial Gratuito — Community Edition (`Julianna V2`)
+## Download Oficial Gratuito — Community Edition (Julianna V2)
 
 > [!IMPORTANT]
-> **Baixe apenas a versão oficial abaixo!** Ela é a build **estável e validada em hardware físico** que reúne **todas as melhorias comunitárias** em um único arquivo pronto para gravar pelo aplicativo oficial da Sonicake.
+> **Baixe apenas a versao oficial abaixo.** Ela e a build estavel e validada em hardware fisico que reune todas as melhorias comunitarias em um unico arquivo pronto para gravar pelo aplicativo oficial da Sonicake.
 
-| Versão | Arquivo Pronto para Gravar (.bin) | Tamanho | Status |
+| Versao | Arquivo Pronto para Gravar (.bin) | Tamanho | Status |
 |---|---|---|---|
-| **Community Edition — Julianna V2** *(Oficial)* | 👉 **[📥 Baixar `QME-100_JULIANNA_V2_SOUND_PERFECT.bin`](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/golden/QME-100_JULIANNA_V2_SOUND_PERFECT.bin)** | `5.447.156 bytes` | ✅ Validada em Hardware |
+| **Community Edition — Julianna V2** *(Oficial)* | **[Baixar `QME-100_JULIANNA_V2_SOUND_PERFECT.bin`](https://github.com/Mgrpoisom/matribox-2-custom-/raw/main/firmware/golden/QME-100_JULIANNA_V2_SOUND_PERFECT.bin)** | `5.447.156 bytes` | Validada em Hardware |
 
 - **SHA-256:** `41145f783a5529492cfb76f037add5e6197bcf3baa364d4bec592b952b774a0b`
 - **Base:** Firmware oficial Sonicake Matribox II `V1.3.0`
 
-### ✨ Lista Completa de Melhorias Incluídas na Versão Gratuita:
+---
 
-1. **🌊 Modulação Julianna (Chorus / Vibrato Custom DSP)**
-   - Algoritmo de modulação analógica estilo **Julianna** integrado ao bloco `MOD`.
-   - Controles dedicados de **`Depth`**, **`Rate`**, **`d-c-v`** (blend Dry / Chorus / Vibrato) e **`Sync`**, calibrado sem estalos (*anti-pop*) e com sonoridade estéreo rica.
-2. **⚡ Pattern Tremolo — 11 Figuras Rítmicas no `Rate` (Square Pan)**
-   - Com **`Sync = On`**, as **11 posições do knob `Rate`** selecionam padrões rítmicos sincronizados ao Tap Tempo (`2-2-4-8`, Pêndulo `2-4-8-4`, `6/8` em 2 e 4 tempos e Atmosfera/Swells).
-   - Com **`Sync = Off`**, o `Rate` funciona em modo livre contínuo (`0.1 .. 10.0 Hz`) em Square Pan.
-3. **🇧🇷 Tradução Nativa Completa para Português (PT-BR)**
-   - Tradução nativa de **105 telas, menus, parâmetros e alertas** para Português do Brasil, com seletor **Português** no menu Global.
-4. **📊 Stereo VU Meter Duplo (L / R)**
-   - Medidor de nível estéreo independente no topo da tela (**OUT L** na barra superior / **OUT R** na barra inferior).
-5. **💡 Tap Tempo com LED Branco Puro (`White LED Mod`)**
-   - Substituição da piscada do Tap Tempo de Amarelo para **Branco Puro (`0x07`, R+G+B)** para melhor visibilidade no palco.
-6. **🎯 Afinador 100% Original Calibrado de Fábrica**
-   - Mantém integralmente a precisão do afinador de fábrica e 100% de compatibilidade com presets, IRs e software USB oficial.
+### Melhorias Incluidas na Versao Gratuita (Julianna V2)
 
-### 🛠️ Como Gravar na Pedaleira (Guia Rápido)
-1. **Faça backup dos seus presets** pelo software oficial da Sonicake antes de atualizar.
-2. Baixe o arquivo **`QME-100_JULIANNA_V2_SOUND_PERFECT.bin`** no link acima e confira se tem exatamente **`5.447.156 bytes`**.
-3. Conecte a Matribox II via USB em modo de atualização de firmware e selecione o `.bin` baixado.
-4. Aguarde a conclusão sem desconectar o cabo USB.
+#### 1. Modulacao Julianna (Chorus / Vibrato Custom DSP)
+- Algoritmo de modulacao analogica estilo **Julianna** integrado ao bloco `MOD`.
+- Controles dedicados de **`Depth`**, **`Rate`**, **`d-c-v`** (blend Dry / Chorus / Vibrato) e **`Sync`**, calibrado sem estalos (*anti-pop*) e com sonoridade estereo rica.
 
-*(Confira também o guia de segurança em [`docs/SAFETY_GUIDE.md`](docs/SAFETY_GUIDE.md) e o histórico em [`RELEASES.md`](RELEASES.md).)*
+#### 2. Pattern Tremolo — 11 Figuras Ritmicas no `Rate` (Square Pan)
+- Com **`Sync = On`**, as **11 posicoes do knob `Rate`** selecionam padroes ritmicos sincronizados ao Tap Tempo (`2-2-4-8`, Pendulo `2-4-8-4`, `6/8` em 2 e 4 tempos e Atmosfera/Swells).
+- Com **`Sync = Off`**, o `Rate` funciona em modo livre continuo (`0.1 .. 10.0 Hz`) em Square Pan.
+
+#### 3. Traducao Nativa Completa para Portugues (PT-BR)
+- Traducao nativa de **105 telas, menus, parametros e alertas** para Portugues do Brasil, com seletor **Portugues** no menu Global.
+
+#### 4. Stereo VU Meter Duplo (L / R)
+- Medidor de nivel estereo independente no topo da tela (**OUT L** na barra superior / **OUT R** na barra inferior).
+
+#### 5. Tap Tempo com LED Branco Puro (White LED Mod)
+- Substituicao da piscada do Tap Tempo de Amarelo para **Branco Puro (`0x07`, R+G+B)** para melhor visibilidade no palco.
+
+#### 6. Afinador 100% Original Calibrado de Fabrica
+- Mantem integralmente a precisao do afinador de fabrica e 100% de compatibilidade com presets, IRs e software USB oficial.
 
 ---
 
-## 🔒 Em Desenvolvimento / Testes Fechados — **UmbraFx PRO (`Scene Mode V2` + `Dark Studio UI`)**
+### Como Gravar na Pedaleira (Guia Rapido)
+
+1. **Faca backup dos seus presets** pelo software oficial da Sonicake antes de atualizar.
+2. Baixe o arquivo **`QME-100_JULIANNA_V2_SOUND_PERFECT.bin`** no link acima e confira se tem exatamente **`5.447.156 bytes`**.
+3. Conecte a Matribox II via USB em modo de atualizacao de firmware e selecione o `.bin` baixado.
+4. Aguarde a conclusao sem desconectar o cabo USB.
+
+Consulte tambem o guia de seguranca em [`docs/SAFETY_GUIDE.md`](docs/SAFETY_GUIDE.md) e o historico em [`RELEASES.md`](RELEASES.md).
+
+---
+
+## Em Desenvolvimento / Testes Fechados — UmbraFx PRO (Scene Mode V2 + Dark Studio UI)
 
 > [!NOTE]
-> **Esta edição encontra-se em desenvolvimento e testes fechados (versão PRO / acesso antecipado).**
-> Os binários do **Modo Cenas** e da linha **UmbraFx PRO** **não estão disponíveis para download público** neste repositório. Confira abaixo as prévias reais e o que está sendo preparado!
+> **Esta edicao encontra-se em desenvolvimento e testes fechados (versao PRO / acesso antecipado).**
+> Os binarios do **Modo Cenas** e da linha **UmbraFx PRO** **nao estao disponiveis para download publico** neste repositorio.
 
-### 🎛️ Funcionalidades do **Scene Mode V2 + Dark Studio PRO** (Já em Testes):
+---
 
-- **6 Cenas (`A, B, C, D, E, F`) por Preset:** novo modo em `Global → Footswitch` (`Preset | Stomp | Scene`), com 3 footswitches controlando todas as 6 cenas via **Click (`A/B/C`) + Hold (`D/E/F`)**, atribuição customizável e **LEDs RGB** dedicados (Ciano/Branco).
-- **Spillover Real (`Smart Diff`):** troca instantânea de knobs e `ON/OFF` dentro do mesmo preset **sem cortar a cauda de Delay e Reverb** (*zero audio gap*).
-- **Modulações e Modelos Independentes por Cena:** salve algoritmos diferentes no mesmo preset entre cenas (ex.: **Cena A = Chorus**, **Cena B = Julianna**, **Cena C = Tremolo**) com banco dedicado de **4 KB por preset** na Flash interna, mantendo presets originais e IRs intocados.
-- **Nova Interface `Dark Studio PRO` (Estilo Quad Cortex):** 6 cards gigantes (`3×2`) com letras HD de 76px, barra superior compacta em 1 linha com LED BPM pulsante, badge `[A..F]` + Knob 3 `Scene` na tela de cadeia, tela `GRAVAR` em árvore de pastas (**Preset + Subpastas `A..F`**), `Ajuste do Preset` limpo sem `Ajuste CTRL` e **intro animada `MATRIBOX II → UmbraFx / CUSTOM DSP`**.
+### O que esta sendo desenvolvido no UmbraFx PRO (Scene Mode V2)
 
-### 📸 Prévias Reais do **UmbraFx PRO**:
+#### 1. Modo Cenas Completo (6 Cenas A, B, C, D, E, F por Preset)
+- Novo modo selecionavel em `Global -> Footswitch`: **`Preset Mode | Stomp Mode | Scene Mode`**.
+- **3 Footswitches** controlam todas as **6 cenas** com **Click (`A / B / C`)** + **Hold (`D / E / F`)**, alem de atribuicao customizavel por footswitch e **LEDs RGB dedicados** (Ciano para Click / Branco para Hold).
+- **Combo `B+C`** para Tap Tempo com LED pulsante integrado.
+
+#### 2. Spillover Real com Motor `Smart Diff`
+- Ao trocar de cena dentro do mesmo preset, o motor compara bloco por bloco em RAM e atualiza **apenas** os knobs e `ON/OFF` que mudaram.
+- Preserva a **cauda de Delay e Reverb sem cortes** (*zero audio gap*).
+
+#### 3. Modelos de Efeito e Modulacoes Independentes por Cena
+- Permite salvar **modelos diferentes no mesmo bloco** em cenas distintas do mesmo preset (ex.: **Cena A = Chorus**, **Cena B = Julianna**, **Cena C = Tremolo**), mantendo os demais blocos intactos.
+- Banco dedicado de **4 KB por preset** dentro da NOR Flash fisica de 8 MB (`198 presets x 4 KB`), sem interferir nos presets originais nem nos IRs do usuario.
+
+#### 4. Nova Interface `Dark Studio PRO` (Inspirada na Quad Cortex)
+- Tela principal em modo Cenas com **6 cards gigantes (`3x2`)**, marca d'agua HD nativa de **76px (`A-F`)** e barra superior compacta em 1 linha (`01A + Nome + EXP + DRUM + VOL + LED BPM pulsante`).
+- Tela de cadeia com badge ciano sempre visivel **`[ A..F ]`** + **Knob 3 (`Scene`)** para editar cenas diretamente.
+- Tela **`GRAVAR`** redesenhada em **arvore de pastas** na coluna esquerda (**Preset + Subpastas `A..F`**), mantendo o teclado original da Matribox II e os Knobs **`Letra` / `< Cursor >` / `Lixeira`**.
+- Menu **`Ajuste do Preset`** adaptado automaticamente no Scene Mode (ocultando `Ajuste CTRL` quando os footswitches estao em modo Cenas).
+- Intro de boot animada **`MATRIBOX II -> UmbraFx / CUSTOM DSP`**.
+
+---
+
+### Previas Reais do UmbraFx PRO
 
 <p align="center">
   <img src="docs/previews/01_umbrafx_boot.png" width="48%" alt="UmbraFx Custom DSP Boot Intro" />
@@ -79,33 +108,34 @@
 
 ---
 
-## 🔥 O Que Está Por Vir no **UmbraFx PRO** (Próximos Algoritmos DSP & Efeitos Boutique)
+## O Que Esta Por Vir no UmbraFx PRO (Proximos Algoritmos DSP & Efeitos Boutique)
 
-Um gostinho da próxima geração de algoritmos DSP que estamos projetando para elevar a Matribox II ao nível de pedais boutique de palco e estúdio:
+Um resumo da proxima geracao de algoritmos DSP em planejamento para levar a Matribox II ao nivel de pedais boutique de palco e estudio:
 
-### ⏱️ 1. Pacote de Delays Estilo **Strymon TimeLine**
-- **dTape (Tape Machine Saturation):** eco de fita quente com saturação orgânica, *wow & flutter* ajustável e degradação progressiva nas repetições.
-- **Ice / Shimmer Pitch Delay:** repetições cristalinas oitavadas (`+1 Oct` / `+5th`) com filtro suave para ambiências Worship e Post-Rock.
-- **Dual Delay Estéreo Independente:** duas linhas de delay em paralelo (ex.: colcheia pontuada no L + semínima no R) com modulação estéreo aberta.
-- **Pattern / Multi-Tap Delay:** padrões rítmicos multi-tap sincronizados ao Tap Tempo para grooves e texturas modernas.
-- **Ducking & Filter / Lo-Fi Delay:** delay dinâmico que abaixa enquanto você sola e cresce nas pausas, além de filtros *band-pass* analógicos e *Swell Delay*.
+#### 1. Pacote de Delays Estilo Strymon TimeLine
+- **dTape (Tape Machine Saturation):** eco de fita quente com saturacao organica, *wow & flutter* ajustavel e degradacao progressiva nas repeticoes.
+- **Ice / Shimmer Pitch Delay:** repeticoes cristalinas oitavadas (`+1 Oct` / `+5th`) com filtro suave para ambiencias Worship e Post-Rock.
+- **Dual Delay Estereo Independente:** duas linhas de delay em paralelo (ex.: colcheia pontuada no L + seminima no R) com modulacao estereo aberta.
+- **Pattern / Multi-Tap Delay:** padroes ritmicos multi-tap sincronizados ao Tap Tempo para grooves e texturas modernas.
+- **Ducking & Filter / Lo-Fi Delay:** delay dinamico que abaixa enquanto voce sola e cresce nas pausas, alem de filtros *band-pass* analogicos e *Swell Delay*.
 
-### 🌊 2. Evolução do **Julianna V3** (Modulação Boutique)
-- Controle dedicado de **`Lag`** (do flanger/doubler bem fechado ao chorus profundo e etéreo).
-- **Formas de onda LFO selecionáveis:** *Sine*, *Triangle* e ***Random Drift*** (modulação orgânica imprevisível estilo vinil/fita).
-- Profundidade estéreo expandida e resposta ainda mais limpa em acordes complexos.
+#### 2. Evolucao do Julianna V3 (Modulacao Boutique)
+- Controle dedicado de **`Lag`** (do flanger/doubler bem fechado ao chorus profundo e etereo).
+- **Formas de onda LFO selecionaveis:** *Sine*, *Triangle* e ***Random Drift*** (modulacao organica imprevisivel estilo vinil/fita).
+- Profundidade estereo expandida e resposta ainda mais limpa em acordes complexos.
 
-### 🎹 3. Melhoria Profunda no **POG (Octaver Polifônico)**
-- **Tracking polifônico otimizado:** resposta mais rápida, estável e sem engasgos em acordes abertos e pestanas.
-- Redução drástica de artefatos metálicos nas oitavas **`-1 Oct`**, **`+1 Oct`** e **`+2 Oct`**.
-- **Filtro LP/HP dedicado** nas oitavas para timbres de órgão, *shimmer pad* e camadas ambientais limpas sem sobrar agudo estridente.
+#### 3. Melhoria Profunda no POG (Octaver Polifonico)
+- **Tracking polifonico otimizado:** resposta mais rapida, estavel e sem engasgos em acordes abertos e pestanas.
+- Reducao drastica de artefatos metalicos nas oitavas **`-1 Oct`**, **`+1 Oct`** e **`+2 Oct`**.
+- **Filtro LP/HP dedicado** nas oitavas para timbres de orgao, *shimmer pad* e camadas ambientais limpas sem sobrar agudo estridente.
 
-### 🌌 4. Reverbs Ambient Estilo **BigSky** + Expansões de Cadeia
-- **Cloud / Bloom / Shimmer Reverb:** caudas densas, moduladas e cinematográficas com **Freeze / Infinite Hold** no footswitch.
-- **Stereolizer (Efeito Haas Estéreo):** abertura estéreo de estúdio no palco e em linha direta.
-- **Dual Modulation & Expansão `EXP 2` Dual Footswitch.**
+#### 4. Reverbs Ambient Estilo BigSky e Expansoes de Cadeia
+- **Cloud / Bloom / Shimmer Reverb:** caudas densas, moduladas e cinematograficas com **Freeze / Infinite Hold** no footswitch.
+- **Stereolizer (Efeito Haas Estereo):** abertura estereo de estudio no palco e em linha direta.
+- **Dual Modulation** e expansao **`EXP 2` Dual Footswitch**.
 
 ---
 
-## ⚠️ Aviso Legal (Disclaimer)
-Projeto independente por **Mgrpoisom** & **CesarMalak**. Não afiliado à Sonicake, Hotone, Valeton, Strymon, Walrus Audio ou Electro-Harmonix. Use por sua conta e risco e sempre mantenha backup dos seus presets.
+## Aviso Legal (Disclaimer)
+
+Projeto independente por **Mgrpoisom** & **CesarMalak**. Nao afiliado a Sonicake, Hotone, Valeton, Strymon, Walrus Audio ou Electro-Harmonix. Use por sua conta e risco e sempre mantenha backup dos seus presets.
