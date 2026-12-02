@@ -31,8 +31,8 @@
 | Recurso | Demonstracao | Status |
 |---|---|---|
 | **Pattern Tremolo (11 Figuras — Inspiracao Strymon Mobius)** | [Assistir demonstracao no YouTube Shorts](https://www.youtube.com/shorts/mKqcDrvPcCY) | Disponivel agora |
-| **Modulacao Julianna (Chorus / Vibrato Custom DSP — UmbraFx)** | *Video demonstrativo em breve* | Disponivel agora (UmbraFx) |
-| **Modo Cenas V2 — UmbraFx** | *Video demonstrativo em breve* | Disponivel agora (UmbraFx) |
+| **UmbraFx — Modo Cenas V2 & Funcionalidades** | [Assistir demonstracao das funcionalidades no YouTube](https://www.youtube.com/watch?v=Q3-a9yGYY5c) *(demonstracao de audio em breve)* | Disponivel agora (UmbraFx) |
+| **Modulacao Julianna (Chorus / Vibrato Custom DSP — UmbraFx)** | *Video demonstrativo de audio em breve* | Disponivel agora (UmbraFx) |
 
 ---
 
